@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" id="pwaManifestLink">
-<title>Инновации Мебели v3.0 — КП, Договор и Акт</title>
+<title>Инновации Мебели v3.1 — КП, Договор и Акт</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/pdfmake.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/vfs_fonts.min.js"></script>
 <style>
@@ -23,8 +23,6 @@
     --muted: #64748b;
     --border: #cbd5e1;
     --success: #059669;
-    --kp-accent: #0d9488;
-    --kp-bg: #f0fdfa;
   }
   * { box-sizing: border-box; }
   body {
@@ -35,6 +33,7 @@
     font-size: 16px;
     line-height: 1.45;
     padding-bottom: 138px;
+    overflow-x: hidden;
   }
   .app-header {
     background: var(--primary);
@@ -91,7 +90,7 @@
     border: 1px solid #e2e8f0;
   }
   .card.kp-card {
-    border-left: 4px solid var(--kp-accent);
+    border-left: 4px solid var(--primary);
   }
   .card-title {
     font-size: 16px;
@@ -111,14 +110,14 @@
     font-weight: 700;
     padding: 2px 6px;
     border-radius: 5px;
-    background: #ccfbf1;
-    color: #0f766e;
+    background: #e0e7ff;
+    color: var(--primary);
     margin-left: 6px;
     vertical-align: middle;
   }
   .kp-field {
-    background: var(--kp-bg);
-    border: 1px solid #99f6e4;
+    background: #f8fafc;
+    border: 1px solid #dbeafe;
     border-radius: 10px;
     padding: 8px 10px;
     margin-bottom: 11px;
@@ -184,7 +183,7 @@
   .seg-switch {
     display: flex;
     background: #e2e8f0;
-    border-radius: 9px;
+    border-radius: 10px;
     padding: 3px;
     margin-bottom: 10px;
     gap: 4px;
@@ -193,17 +192,18 @@
     flex: 1;
     border: none;
     background: transparent;
-    padding: 8px 6px;
-    font-size: 13px;
+    padding: 9px 8px;
+    font-size: 13.5px;
     font-weight: 700;
     color: #475569;
-    border-radius: 7px;
+    border-radius: 8px;
     cursor: pointer;
+    transition: all 0.15s ease;
   }
   .seg-btn.active {
-    background: #fff;
-    color: var(--primary);
-    box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 1px 4px rgba(26,86,219,0.28);
   }
   .pos-card {
     background: #f8fafc;
@@ -211,6 +211,7 @@
     border-radius: 11px;
     padding: 12px;
     margin-bottom: 12px;
+    overflow: hidden;
   }
   .pos-header {
     display: flex;
@@ -231,31 +232,38 @@
     font-weight: 700;
     cursor: pointer;
   }
-  .photo-strip {
+  .photo-strip, .photo-list, .photo-preview-row {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
     margin-top: 8px;
+    max-width: 100%;
   }
-  .photo-thumb-wrap {
+  .photo-thumb-wrap, .photo-item, .photo-thumb {
     position: relative;
-    width: 78px;
-    height: 78px;
+    width: 72px !important;
+    height: 72px !important;
+    max-width: 72px !important;
+    max-height: 72px !important;
     border-radius: 8px;
     overflow: hidden;
     border: 1px solid #cbd5e1;
     background: #fff;
+    flex-shrink: 0;
   }
-  .photo-thumb-wrap img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+  .pos-card img, .photo-strip img, .photo-thumb-wrap img {
+    width: 72px !important;
+    height: 72px !important;
+    max-width: 72px !important;
+    max-height: 72px !important;
+    object-fit: cover !important;
+    display: block;
   }
-  .photo-del {
+  .photo-del, .photo-remove {
     position: absolute;
     top: 2px;
     right: 2px;
-    background: rgba(220,38,38,0.9);
+    background: rgba(220,38,38,0.92);
     color: #fff;
     border: none;
     border-radius: 50%;
@@ -457,15 +465,10 @@
     text-align: center;
     white-space: nowrap;
   }
-  .doc-tab.active {
+  .doc-tab.active, .doc-tab.kp-tab.active {
     background: #eff6ff;
     border-color: var(--primary);
     color: var(--primary);
-  }
-  .doc-tab.kp-tab.active {
-    background: #f0fdfa;
-    border-color: var(--kp-accent);
-    color: #0f766e;
   }
   .action-btns {
     display: flex;
@@ -512,7 +515,7 @@
 
 <div class="app-header">
   <div>
-    <h1>Инновации Мебели <span class="ver-badge">v3.0</span></h1>
+    <h1>Инновации Мебели <span class="ver-badge">v3.1</span></h1>
     <small>КП • Договор • 3-этапный Акт • Приложение № 1</small>
   </div>
   <div class="header-actions">
