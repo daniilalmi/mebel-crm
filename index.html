@@ -1,0 +1,2544 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#1a56db">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Инновации Мебели">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<title>Инновации Мебели — КП, Договор и Акт</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/pdfmake.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/vfs_fonts.min.js"></script>
+<style>
+  :root {
+    --primary: #1a56db;
+    --primary-dark: #1e40af;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --success: #059669;
+    --kp-bg: #ecfdf5;
+    --kp-border: #6ee7b7;
+    --kp-text: #047857;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.45;
+    padding-bottom: 145px;
+  }
+  .app-header {
+    background: var(--primary);
+    color: #fff;
+    padding: 12px 14px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .app-header h1 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+  }
+  .app-header small {
+    font-size: 11.5px;
+    opacity: 0.9;
+    display: block;
+  }
+  .header-actions {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .btn-hdr {
+    padding: 7px 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.35);
+    background: rgba(255,255,255,0.16);
+    color: #fff;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .container {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 12px;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  .card.kp-card {
+    border-left: 4px solid var(--success);
+  }
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 12px 0;
+    color: var(--primary);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 8px;
+    gap: 8px;
+  }
+  .kp-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: var(--kp-bg);
+    color: var(--kp-text);
+    border: 1px solid var(--kp-border);
+    vertical-align: middle;
+    margin-left: 4px;
+  }
+  .kp-field {
+    background: #f6fef9;
+    border: 1px solid #bbf7d0;
+    border-radius: 10px;
+    padding: 8px 10px;
+    margin-bottom: 10px;
+  }
+  .row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .col {
+    flex: 1;
+    min-width: 0;
+  }
+  .field {
+    margin-bottom: 12px;
+    position: relative;
+  }
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 5px;
+  }
+  input, textarea, select {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 16px;
+    font-family: inherit;
+    background: #fff;
+    color: var(--text);
+  }
+  input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(26,86,219,0.14);
+  }
+  textarea {
+    resize: vertical;
+    min-height: 76px;
+    line-height: 1.38;
+  }
+  .hint {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  .status-badge {
+    font-size: 11.5px;
+    padding: 3px 8px;
+    border-radius: 99px;
+    background: #e0e7ff;
+    color: var(--primary);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .status-badge.ok {
+    background: #d1fae5;
+    color: var(--success);
+  }
+  .term-toggle {
+    display: flex;
+    background: #e2e8f0;
+    border-radius: 9px;
+    padding: 3px;
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+  .term-btn {
+    flex: 1;
+    border: none;
+    border-radius: 7px;
+    padding: 8px 6px;
+    font-size: 13px;
+    font-weight: 600;
+    background: transparent;
+    color: #475569;
+    cursor: pointer;
+  }
+  .term-btn.active {
+    background: #fff;
+    color: var(--primary);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+  }
+  .pos-card {
+    border: 1px solid #cbd5e1;
+    border-radius: 11px;
+    padding: 12px;
+    margin-bottom: 12px;
+    background: #f8fafc;
+  }
+  .pos-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    color: #1e293b;
+  }
+  .btn-del-pos {
+    background: #fee2e2;
+    color: #dc2626;
+    border: none;
+    border-radius: 7px;
+    padding: 5px 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .photo-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-photo {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #fff;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .photo-grid {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+  .photo-thumb {
+    position: relative;
+    width: 78px;
+    height: 78px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+  }
+  .photo-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .photo-thumb button {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(220,38,38,0.92);
+    color: #fff;
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .srv-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+    align-items: center;
+  }
+  .btn-icon {
+    background: #fee2e2;
+    color: #dc2626;
+    border: none;
+    border-radius: 9px;
+    width: 42px;
+    height: 44px;
+    font-size: 20px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .btn-add {
+    background: #eff6ff;
+    color: var(--primary);
+    border: 1.5px dashed var(--primary);
+    border-radius: 9px;
+    padding: 11px 12px;
+    font-size: 14px;
+    font-weight: 600;
+    width: 100%;
+    cursor: pointer;
+  }
+  .calc-box {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 10px;
+    padding: 12px;
+    margin-top: 12px;
+  }
+  .calc-total-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: #065f46;
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #bbf7d0;
+  }
+  .calc-split {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13.5px;
+    gap: 8px;
+  }
+  .calc-split div strong {
+    display: block;
+    font-size: 16px;
+    color: var(--text);
+  }
+  .suggest-box {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    background: #fff;
+    border: 1px solid var(--primary);
+    border-radius: 9px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.14);
+    z-index: 200;
+    max-height: 210px;
+    overflow-y: auto;
+    display: none;
+  }
+  .suggest-item {
+    padding: 10px 12px;
+    font-size: 14.5px;
+    border-bottom: 1px solid #f1f5f9;
+    cursor: pointer;
+  }
+  .suggest-item:last-child { border-bottom: none; }
+  .suggest-item:active, .suggest-item:hover { background: #eff6ff; }
+  .check-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #334155;
+    cursor: pointer;
+  }
+  .check-row input[type="checkbox"] {
+    width: 19px;
+    height: 19px;
+    margin: 0;
+    accent-color: var(--primary);
+    flex-shrink: 0;
+  }
+  .archive-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+    max-height: 360px;
+    overflow-y: auto;
+  }
+  .archive-item {
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 10px 12px;
+    background: #f8fafc;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .archive-info {
+    min-width: 0;
+    flex: 1;
+    cursor: pointer;
+  }
+  .archive-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .archive-meta {
+    font-size: 12px;
+    color: #475569;
+    margin-top: 2px;
+  }
+  .archive-btns {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .btn-open-arch {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 7px;
+    padding: 7px 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-del-arch {
+    background: #fee2e2;
+    color: #dc2626;
+    border: none;
+    border-radius: 7px;
+    padding: 7px 9px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .bottom-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border-top: 1px solid var(--border);
+    padding: 8px 10px 10px;
+    z-index: 100;
+    box-shadow: 0 -3px 12px rgba(0,0,0,0.08);
+  }
+  .save-archive-strip {
+    max-width: 740px;
+    margin: 0 auto 6px auto;
+    padding: 0 2px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .doc-tabs {
+    display: flex;
+    gap: 4px;
+    max-width: 740px;
+    margin: 0 auto 7px auto;
+  }
+  .doc-tab {
+    flex: 1;
+    padding: 6px 2px;
+    font-size: 11.5px;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: #f8fafc;
+    color: #334155;
+    cursor: pointer;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .doc-tab.active {
+    background: #dbeafe;
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .doc-tab.kp-tab.active {
+    background: #d1fae5;
+    border-color: var(--success);
+    color: var(--kp-text);
+  }
+  .action-row {
+    display: flex;
+    gap: 8px;
+    max-width: 740px;
+    margin: 0 auto;
+  }
+  .btn {
+    flex: 1;
+    padding: 13px 10px;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+  }
+  .btn:disabled { opacity: 0.6; cursor: wait; }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-share { background: #059669; color: #fff; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="app-header">
+  <div class="header-top">
+    <div>
+      <h1>Инновации Мебели</h1>
+      <small>Поля с меткой <b style="background:#d1fae5;color:#047857;padding:0 4px;border-radius:4px;">КП</b> входят в Коммерческое предложение</small>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="btn-hdr" onclick="scrollToArchive()">Архив (<span id="hdrArchiveCount">0</span>)</button>
+      <button type="button" class="btn-hdr" onclick="startNewOrder()">+ Новый</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <!-- БЛОК 1: ДОГОВОР И СРОКИ -->
+  <div class="card">
+    <div class="card-title">
+      <span>1. Договор и сроки</span>
+      <span class="status-badge" id="datePreviewBadge">Открытая дата</span>
+    </div>
+    <div class="row">
+      <div class="col">
+        <label>Номер договора</label>
+        <input type="text" id="docNum" placeholder="001" value="001" oninput="saveDraft()">
+      </div>
+      <div class="col">
+        <label>Город</label>
+        <input type="text" id="docCity" value="г. Южно-Сахалинск" oninput="saveDraft()">
+      </div>
+    </div>
+
+    <div class="kp-field">
+      <label>Дата документа (оставьте пустой для открытой даты) <span class="kp-badge">КП</span></label>
+      <input type="tel" id="docDate" placeholder="24.01.2026 или пусто" maxlength="10" oninput="maskDocDate(this); saveDraft()">
+      <div class="hint" id="docDateHint">В документ подставится: <b>« ___ » ____________ 202_ г.</b></div>
+    </div>
+
+    <div class="kp-field" style="margin-bottom:0;">
+      <label>Срок изготовления, доставки и установки <span class="kp-badge">КП</span></label>
+      <div class="term-toggle">
+        <button type="button" class="term-btn active" id="btnTermDays" onclick="setTermMode('days')">В календарных днях</button>
+        <button type="button" class="term-btn" id="btnTermExact" onclick="setTermMode('exact')">До точной даты</button>
+      </div>
+      <div id="termDaysWrap">
+        <input type="number" id="workDays" value="45" min="1" oninput="saveDraft()">
+        <div class="hint">В договоре: «в срок 45 календарных дней с даты подписания...»</div>
+      </div>
+      <div id="termExactWrap" class="hidden">
+        <input type="tel" id="workExactDate" placeholder="15.05.2026" maxlength="10" oninput="maskExactTermDate(this); saveDraft()">
+        <div class="hint" id="exactTermHint">В договоре: «в срок до « ___ » ____________ 202_ г. включительно...»</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- БЛОК 2: СПЕЦИФИКАЦИЯ, ВИЗУАЛИЗАЦИИ И РАСЧЁТ -->
+  <div class="card kp-card">
+    <div class="card-title">
+      <span>2. Изделия и визуализации <span class="kp-badge">КП</span></span>
+      <span class="status-badge" id="posCountBadge">1 поз.</span>
+    </div>
+    <div class="hint" style="margin-bottom: 10px;">
+      Если фото не загружены (например, для ч/б печати), текст про эскизы автоматически убирается из Договора и Приложения № 1.
+    </div>
+
+    <div id="positionsList"></div>
+    <button type="button" class="btn-add" onclick="addPosition()">+ Добавить позицию (Гардеробная, Кухня...)</button>
+
+    <div style="margin-top: 14px; border-top: 1px solid #e2e8f0; padding-top: 12px;">
+      <label>Дополнительные работы и доставка <span class="kp-badge">КП</span></label>
+      <div id="servicesList"></div>
+      <button type="button" class="btn-add" style="margin-top: 4px;" onclick="addService()">+ Добавить услугу / доставку</button>
+    </div>
+
+    <div class="row" style="margin-top: 12px;">
+      <div class="col">
+        <label>Итоговая сумма (авто или вручную)</label>
+        <input type="number" id="manualTotalOverride" placeholder="Автосумма" oninput="recalc(); saveDraft()">
+      </div>
+      <div class="col">
+        <label>Аванс 70% (можно поправить)</label>
+        <input type="number" id="advanceSum" placeholder="0" oninput="recalcManual(); saveDraft()">
+      </div>
+    </div>
+
+    <div class="calc-box">
+      <div class="calc-total-line">
+        <span>ИТОГО ЗАКАЗ: <span class="kp-badge">КП</span></span>
+        <span id="lblTotalSum">0 ₽</span>
+      </div>
+      <div class="calc-split">
+        <div>Аванс 70%: <strong id="lblAdvance">0 ₽</strong></div>
+        <div>На момент доставки 30%: <strong id="lblRest">0 ₽</strong></div>
+      </div>
+    </div>
+
+    <div class="kp-field" style="margin-top: 12px; margin-bottom: 0; position: relative;">
+      <label>Адрес установки мебели <span class="kp-badge">КП</span></label>
+      <input type="text" id="installAddress" autocomplete="off" value="Сахалинская обл, г Южно-Сахалинск, " oninput="handleAddressInput(this, 'installSuggestBox'); syncRegIfChecked(); saveDraft()">
+      <div class="suggest-box" id="installSuggestBox"></div>
+      <div class="hint">Начните вводить улицу (например: <b>Ленина</b> или <b>Мира</b>) и выберите адрес из списка.</div>
+    </div>
+  </div>
+
+  <!-- БЛОК 3: ДАННЫЕ ЗАКАЗЧИКА -->
+  <div class="card">
+    <div class="card-title">
+      <span>3. Заказчик</span>
+      <span class="status-badge" id="fmsStatus">Авто-код РФ</span>
+    </div>
+    <div class="kp-field">
+      <div class="field" style="margin-bottom: 8px;">
+        <label>ФИО Заказчика (одной строкой) <span class="kp-badge">КП</span></label>
+        <input type="text" id="custFio" placeholder="Иванов Иван Иванович" oninput="saveDraft()">
+      </div>
+      <div class="row" style="margin-bottom: 0;">
+        <div class="col">
+          <label>Телефон <span class="kp-badge">КП</span></label>
+          <input type="tel" id="custPhone" placeholder="+7 (900) 000-00-00" maxlength="18" oninput="maskPhone(this); saveDraft()">
+        </div>
+        <div class="col">
+          <label>Дата рождения</label>
+          <input type="tel" id="custBirth" placeholder="00.00.0000" maxlength="10" oninput="maskDate(this); saveDraft()">
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col">
+        <label>Серия и номер паспорта</label>
+        <input type="tel" id="passNum" placeholder="64 15 123456" maxlength="12" oninput="maskPassport(this); saveDraft()">
+      </div>
+      <div class="col">
+        <label>Дата выдачи</label>
+        <input type="tel" id="passDate" placeholder="00.00.0000" maxlength="10" oninput="maskDate(this); saveDraft()">
+      </div>
+    </div>
+    <div class="row">
+      <div class="col" style="flex: 0 0 130px;">
+        <label>Код подр.</label>
+        <input type="tel" id="passCode" placeholder="650-001" maxlength="7" oninput="maskUnitCode(this); saveDraft()">
+      </div>
+      <div class="col">
+        <label>Кем выдан паспорт</label>
+        <input type="text" id="passIssued" placeholder="УМВД России по..." oninput="saveDraft()">
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="check-row">
+        <input type="checkbox" id="sameAddressCheck" onchange="toggleSameAddress(); saveDraft()">
+        <span>Адрес регистрации совпадает с адресом установки</span>
+      </label>
+      <label>Адрес регистрации (прописки)</label>
+      <input type="text" id="custReg" autocomplete="off" placeholder="Сахалинская обл, г Южно-Сахалинск, ..." oninput="handleAddressInput(this, 'regSuggestBox'); saveDraft()">
+      <div class="suggest-box" id="regSuggestBox"></div>
+    </div>
+  </div>
+
+  <!-- БЛОК 4: РЕКВИЗИТЫ ИСПОЛНИТЕЛЯ И НАСТРОЙКИ -->
+  <div class="card">
+    <div class="card-title">
+      <span>4. Ваши реквизиты ИП и логотип</span>
+      <span class="status-badge ok" id="ipLookupStatus">Сохраняются</span>
+    </div>
+    <div class="hint" style="margin-bottom: 10px;">Введите ИНН (12 цифр) или БИК (9 цифр) для автозаполнения через DaData.</div>
+
+    <div class="row">
+      <div class="col">
+        <label>ИНН ИП (12 цифр)</label>
+        <input type="tel" id="ipInn" placeholder="650100000000" maxlength="12" oninput="handleInnInput(this); saveIp()">
+      </div>
+      <div class="col">
+        <label>ОГРНИП</label>
+        <input type="tel" id="ipOgrn" placeholder="320650100000000" maxlength="15" oninput="saveIp()">
+      </div>
+    </div>
+
+    <div class="kp-field">
+      <div class="field" style="margin-bottom: 8px;">
+        <label>ФИО ИП полностью (одной строкой) <span class="kp-badge">КП</span></label>
+        <input type="text" id="ipFio" placeholder="Иванов Иван Иванович" oninput="saveIp()">
+      </div>
+      <div class="field" style="margin-bottom: 0;">
+        <label>Телефон ИП <span class="kp-badge">КП</span></label>
+        <input type="tel" id="ipPhone" placeholder="+7 (900) 000-00-00" maxlength="18" oninput="maskPhone(this); saveIp()">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col">
+        <label>Расчётный счёт (Р/с)</label>
+        <input type="tel" id="ipRs" placeholder="40802810..." maxlength="20" oninput="saveIp()">
+      </div>
+      <div class="col" style="flex: 0 0 135px;">
+        <label>БИК банка</label>
+        <input type="tel" id="ipBik" placeholder="040813608" maxlength="9" oninput="handleBikInput(this); saveIp()">
+      </div>
+    </div>
+    <div class="field">
+      <label>Наименование банка</label>
+      <input type="text" id="ipBankName" placeholder="ДАЛЬНЕВОСТОЧНЫЙ БАНК ПАО СБЕРБАНК" oninput="saveIp()">
+    </div>
+    <div class="field">
+      <label>Корреспондентский счёт (К/с)</label>
+      <input type="tel" id="ipKs" placeholder="30101810..." maxlength="20" oninput="saveIp()">
+    </div>
+
+    <div class="field">
+      <label>Свой API-ключ DaData (личный лимит 10 000 запросов/день)</label>
+      <input type="text" id="dadataToken" placeholder="Вставьте API-ключ из кабинета dadata.ru" oninput="saveIp()">
+    </div>
+    <div class="field" style="margin-bottom: 0;">
+      <label>Логотип для Коммерческого предложения <span class="kp-badge">КП</span></label>
+      <div class="photo-toolbar" style="margin-top: 2px;">
+        <label class="btn-photo" style="margin:0;">
+          <span>Загрузить свой логотип (необяз.)</span>
+          <input type="file" accept="image/*" class="hidden" onchange="handleLogoUpload(this)">
+        </label>
+        <button type="button" class="btn-del-pos hidden" id="btnResetLogo" onclick="resetCustomLogo()">Сбросить</button>
+      </div>
+      <div class="hint" id="logoStatusHint">По умолчанию используется ровный золотой шестиугольник «ИННОВАЦИИ МЕБЕЛИ».</div>
+    </div>
+  </div>
+
+  <!-- БЛОК 5: АРХИВ ДОГОВОРОВ И РЕЗЕРВНАЯ КОПИЯ -->
+  <div class="card" id="cardArchive">
+    <div class="card-title">
+      <span>5. Архив сохранённых договоров</span>
+      <span class="status-badge" id="archiveCountBadge">0 шт.</span>
+    </div>
+    <div class="field" style="margin-bottom: 6px;">
+      <input type="text" id="archiveSearch" placeholder="Поиск по номеру договора или фамилии клиента..." oninput="renderArchiveList()">
+      <div class="hint">Сортировка: по номеру договора, внутри номера самая последняя редакция сверху.</div>
+    </div>
+    <div class="archive-list" id="archiveListContainer"></div>
+
+    <div style="margin-top: 12px; border-top: 1px solid #e2e8f0; padding-top: 10px;">
+      <label style="margin-bottom: 6px;">Перенос базы между телефонами (резервная копия)</label>
+      <div class="row" style="margin-bottom: 0;">
+        <button type="button" class="btn-add" style="flex:1; padding:8px;" onclick="exportBackup()">Скачать базу (.json)</button>
+        <label class="btn-add" style="flex:1; padding:8px; text-align:center; margin:0;">
+          <span>Загрузить базу</span>
+          <input type="file" accept=".json,application/json" class="hidden" onchange="importBackup(this)">
+        </label>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- НИЖНЯЯ ПАНЕЛЬ ДЕЙСТВИЙ -->
+<div class="bottom-bar">
+  <div class="save-archive-strip">
+    <label class="check-row" style="margin:0; font-size:12.5px;">
+      <input type="checkbox" id="chkSaveToArchive" checked>
+      <span>Сохранять договор в архив при скачивании/отправке</span>
+    </label>
+  </div>
+  <div class="doc-tabs" id="docModeTabs">
+    <button type="button" class="doc-tab kp-tab" data-mode="offer" onclick="setDocMode('offer')">КП</button>
+    <button type="button" class="doc-tab active" data-mode="all" onclick="setDocMode('all')">Весь пакет</button>
+    <button type="button" class="doc-tab" data-mode="contract" onclick="setDocMode('contract')">Договор</button>
+    <button type="button" class="doc-tab" data-mode="act" onclick="setDocMode('act')">Акт (3 эт.)</button>
+    <button type="button" class="doc-tab" data-mode="app1" onclick="setDocMode('app1')">Прил. № 1</button>
+  </div>
+  <div class="action-row">
+    <button type="button" class="btn btn-primary" id="btnDownloadPdf" onclick="downloadPDF()">Скачать весь пакет</button>
+    <button type="button" class="btn btn-share" id="btnSharePdf" onclick="sharePDF()">Отправить пакет</button>
+  </div>
+</div>
+<script>
+const DEFAULT_DADATA_TOKEN = "4c28799f62467c9d2e4c735f2c4e325d4a02145b";
+
+function getDaDataToken() {
+  const custom = (document.getElementById("dadataToken")?.value || "").trim();
+  return custom || DEFAULT_DADATA_TOKEN;
+}
+
+const MONTHS_GEN = {
+  "01": "января", "02": "февраля", "03": "марта", "04": "апреля",
+  "05": "мая", "06": "июня", "07": "июля", "08": "августа",
+  "09": "сентября", "10": "октября", "11": "ноября", "12": "декабря"
+};
+
+function formatDateVerbose(dateStr, emptyPlaceholder) {
+  const clean = (dateStr || "").trim();
+  if (!clean) return emptyPlaceholder || "« ___ » ____________ 202_ г.";
+  const match = clean.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+  if (match) {
+    const day = match[1].padStart(2, "0");
+    const monthNum = match[2].padStart(2, "0");
+    const year = match[3];
+    const monthWord = MONTHS_GEN[monthNum];
+    if (monthWord) return `«${day}» ${monthWord} ${year} г.`;
+  }
+  return clean;
+}
+
+const YUZHNO_STREETS = [
+  "пр-кт Мира", "пр-кт Победы", "пр-кт Коммунистический",
+  "ул Ленина", "ул Сахалинская", "ул Емельянова", "ул Пуркаева",
+  "ул Горького", "ул Комсомольская", "ул Дзержинского", "ул Чехова",
+  "ул Амурская", "ул Хабаровская", "ул Невельская", "ул Карла Маркса",
+  "ул Поповича", "ул Тихоокеанская", "ул Больничная", "ул Украинская",
+  "ул Железнодорожная", "ул Пограничная", "ул Крюкова", "ул Вокзальная",
+  "ул Курильская", "ул Южно-Сахалинская", "ул Фабричная", "ул Бумажная",
+  "ул Физкультурная", "ул Деповская", "ул Крайняя", "ул Западная",
+  "ул Восточная", "ул Северная", "ул Южная", "ул Центральная",
+  "ул Строительная", "ул Промышленная", "ул Инженерная", "ул Дорожная",
+  "ул Транспортная", "ул Автомобильная", "ул Авиационная", "ул Лётная",
+  "ул Колодезная", "ул Родниковая", "ул Ключевская", "ул Береговая",
+  "ул Набережная", "ул Речная", "ул Озёрная", "ул Лесная",
+  "ул Парковая", "ул Садовая", "ул Цветочная", "ул Сиреневая",
+  "ул Рябиновая", "ул Берёзовая", "ул Кедровая", "ул Пихтовая",
+  "ул Еловая", "ул Сосновая", "ул Тополиная", "ул Зелёная",
+  "ул Солнечная", "ул Светлая", "ул Радужная", "ул Весенняя",
+  "ул Осенняя", "ул Зимняя", "ул Новая", "ул Молодёжная",
+  "ул Школьная", "ул Студенческая", "ул Спортивная", "ул Олимпийская",
+  "ул Космонавта Поповича", "ул Антона Буюклы", "ул Имени Ф.Э. Дзержинского",
+  "ул Имени А.М. Горького", "ул Имени В.И. Ленина", "ул Имени П.А. Леонова",
+  "ул Имени И.П. Куропатко", "ул Имени С.А. Есенина", "ул Имени А.С. Пушкина",
+  "ул Имени М.Ю. Лермонтова", "ул Имени Н.В. Гоголя", "ул Имени Л.Н. Толстого",
+  "ул Имени А.П. Чехова", "ул Имени И.С. Тургенева", "ул Имени Н.А. Некрасова",
+  "ул Имени Ф.М. Достоевского", "ул Имени М.А. Шолохова", "ул Имени В.М. Шукшина",
+  "ул Имени В.С. Высоцкого", "ул Имени Ю.А. Гагарина", "ул Имени С.П. Королёва",
+  "ул Имени К.Э. Циолковского", "ул Имени В.П. Чкалова", "ул Имени М.М. Громова",
+  "ул Имени Г.К. Жукова", "ул Имени К.К. Рокоссовского", "ул Имени И.С. Конева",
+  "ул Имени А.М. Василевского", "ул Имени Р.Я. Малиновского", "ул Имени Ф.И. Толбухина",
+  "ул Имени Л.А. Говорова", "ул Имени К.А. Мерецкова", "ул Имени И.Д. Черняховского",
+  "ул Имени Н.Ф. Ватутина", "ул Имени П.С. Рыбалко", "ул Имени М.Е. Катукова",
+  "ул Имени Д.Д. Лелюшенко", "ул Имени П.А. Ротмистрова", "ул Имени С.И. Богданова",
+  "ул Имени В.И. Чуйкова", "ул Имени М.С. Шумилова", "ул Имени А.И. Родимцева",
+  "ул Имени Я.Ф. Павлова", "ул Имени В.Г. Зайцева", "ул Имени А.М. Матросова",
+  "ул Имени З.А. Космодемьянской", "ул Имени О.В. Кошевого", "ул Имени У.М. Громовой",
+  "ул Имени Л.Г. Шевцовой", "ул Имени И.А. Земнухова", "ул Имени С.Г. Тюленина",
+  "ул Имени Н.И. Кузнецова", "ул Имени Д.М. Карбышева", "ул Имени М.Д. Джалиля",
+  "пл Ленина", "пл Победы", "пл Славы", "пл Привокзальная",
+  "пер Алтайский", "пер Ангарский", "пер Армейский", "пер Байкальский",
+  "пер Балтийский", "пер Бамбуковый", "пер Барачный", "пер Безымянный",
+  "пер Белорусский", "пер Береговой", "пер Берёзовый", "пер Боевой",
+  "пер Больничный", "пер Ботанический", "пер Братский", "пер Бумажный",
+  "пер Вагонный", "пер Васильковый", "пер Верхний", "пер Весенний",
+  "пер Ветеранов", "пер Взлётный", "пер Вишнёвый", "пер Водопроводный",
+  "пер Вокзальный", "пер Волжский", "пер Волочаевский", "пер Вольный",
+  "пер Восточный", "пер Врачебный", "пер Выборгский", "пер Высокий",
+  "пер Гастелло", "пер Гвардейский", "пер Геологический", "пер Героев",
+  "пер Гоголя", "пер Гончарный", "пер Горный", "пер Городской",
+  "пер Госпитальный", "пер Гражданский", "пер Гранитный", "пер Грибоедова",
+  "пер Грушевый", "пер Дачный", "пер Дежнёва", "пер Деповской",
+  "пер Детский", "пер Дивногорский", "пер Днепровский", "пер Добролюбова",
+  "пер Долинский", "пер Донской", "пер Дорожный", "пер Дружбы",
+  "пер Дубовый", "пер Еланский", "пер Еловый", "пер Енисейский",
+  "пер Ермака", "пер Железнодорожный", "пер Живописный", "пер Жилгородской",
+  "пер Заводской", "пер Загородный", "пер Заозёрный", "пер Западный",
+  "пер Запорожский", "пер Заречный", "пер Звёздный", "пер Зелёный",
+  "пер Земляничный", "пер Зимний", "пер Золотой", "пер Зоологический",
+  "пер Индустриальный", "пер Инженерный", "пер Институтский", "пер Иркутский",
+  "пер Искровский", "пер Кавказский", "пер Казачий", "пер Калинина",
+  "пер Калужский", "пер Камчатский", "пер Кантемировский", "пер Карагандинский",
+  "пер Карбышева", "пер Карельский", "пер Каспийский", "пер Кедровый",
+  "пер Киевский", "пер Кирпичный", "пер Кисловодский", "пер Кленовый",
+  "пер Клинический", "пер Клубный", "пер Ключевской", "пер Кольцевой",
+  "пер Коммунальный", "пер Комсомольский", "пер Кооперативный", "пер Короткий",
+  "пер Корсаковский", "пер Космический", "пер Костромской", "пер Котельный",
+  "пер Крайний", "пер Красивый", "пер Красноармейский", "пер Красногорский",
+  "пер Краснодарский", "пер Краснодонский", "пер Красноярский", "пер Красный",
+  "пер Крестьянский", "пер Кривой", "пер Кронштадтский", "пер Круговой",
+  "пер Крутой", "пер Крымский", "пер Кубанский", "пер Кузнечный",
+  "пер Куйбышева", "пер Культурный", "пер Курганский", "пер Курильский",
+  "пер Курский", "пер Кутузова", "пер Ладожский", "пер Лазо",
+  "пер Лебединый", "пер Ленинградский", "пер Лермонтова", "пер Лесной",
+  "пер Лесопильный", "пер Летний", "пер Линейный", "пер Липецкий",
+  "пер Липовый", "пер Литейный", "пер Локомотивный", "пер Ломоносова",
+  "пер Луговой", "пер Лунный", "пер Львовский", "пер Магаданский",
+  "пер Майский", "пер Макарова", "пер Малиновый", "пер Малый",
+  "пер Манежный", "пер Маршальский", "пер Матросова", "пер Маяковского",
+  "пер Мебельный", "пер Медицинский", "пер Межевой", "пер Мельничный",
+  "пер Менделеева", "пер Металлистов", "пер Механизаторов", "пер Минский",
+  "пер Мирный", "пер Михайловский", "пер Мичурина", "пер Молодёжный",
+  "пер Монтажный", "пер Морской", "пер Московский", "пер Мостовой",
+  "пер Мурманский", "пер Муромский", "пер Набережный", "пер Нагорный",
+  "пер Надежды", "пер Народный", "пер Нахимова", "пер Невельского",
+  "пер Невский", "пер Некрасова", "пер Нефтяников", "пер Нижний",
+  "пер Нижегородский", "пер Николаевский", "пер Новаторов", "пер Новгородский",
+  "пер Новосёлов", "пер Новый", "пер Ногликский", "пер Овражный",
+  "пер Огородный", "пер Одесский", "пер Озёрный", "пер Октябрьский",
+  "пер Олимпийский", "пер Ольховый", "пер Омский", "пер Онежский",
+  "пер Оранжерейный", "пер Оренбургский", "пер Орловский", "пер Осенний",
+  "пер Осипенко", "пер Островского", "пер Отлогий", "пер Охотский",
+  "пер Очеретяный", "пер Павлова", "пер Парковый", "пер Партизанский",
+  "пер Пассажирский", "пер Первомайский", "пер Переездный", "пер Песчаный",
+  "пер Петровский", "пер Печорский", "пер Пионерский", "пер Пихтовый",
+  "пер Планерный", "пер Пляжный", "пер Подгорный", "пер Подлесный",
+  "пер Полевой", "пер Полтавский", "пер Полярный", "пер Поперечный",
+  "пер Поронайский", "пер Портовый", "пер Почтовый", "пер Правды",
+  "пер Прибрежный", "пер Привокзальный", "пер Пригородный", "пер Приморский",
+  "пер Пролетарский", "пер Промышленный", "пер Проточный", "пер Прудный",
+  "пер Прямой", "пер Пугачёва", "пер Путейский", "пер Пушкина",
+  "пер Пчелиный", "пер Рабочий", "пер Радищева", "пер Радужный",
+  "пер Раздольный", "пер Рассветный", "пер Революционный", "пер Ремесленный",
+  "пер Репина", "пер Речной", "пер Ржевский", "пер Ровный",
+  "пер Родниковый", "пер Розовый", "пер Российский", "пер Ростовский",
+  "пер Рубежный", "пер Ручейный", "пер Рыбацкий", "пер Рылеева",
+  "пер Рябиновый", "пер Рязанский", "пер Садовый", "пер Самарский",
+  "пер Санаторный", "пер Саратовский", "пер Сахалинский", "пер Свердлова",
+  "пер Светлый", "пер Свободный", "пер Связистов", "пер Северный",
+  "пер Севастопольский", "пер Седова", "пер Сельский", "пер Семашко",
+  "пер Семейный", "пер Сенной", "пер Серпуховской", "пер Сибирский",
+  "пер Сиреневый", "пер Скалистый", "пер Сквозной", "пер Складской",
+  "пер Славянский", "пер Слесарный", "пер Смоленский", "пер Снежный",
+  "пер Советский", "пер Совхозный", "пер Солнечный", "пер Соловьиный",
+  "пер Сосновый", "пер Социалистический", "пер Союзный", "пер Спартака",
+  "пер Спортивный", "пер Средний", "пер Ставропольский", "пер Стадионный",
+  "пер Станиславского", "пер Станционный", "пер Стахановский", "пер Степной",
+  "пер Столярный", "пер Строительный", "пер Студенческий", "пер Суворова",
+  "пер Судоремонтный", "пер Сумской", "пер Сухумский", "пер Счастливый",
+  "пер Таёжный", "пер Тамбовский", "пер Танковый", "пер Татарский",
+  "пер Тверской", "пер Театральный", "пер Тельмана", "пер Тенистый",
+  "пер Тепличный", "пер Терский", "пер Тимирязева", "пер Тихий",
+  "пер Тихоокеанский", "пер Товарный", "пер Томский", "пер Тополиный",
+  "пер Торговый", "пер Торфяной", "пер Тракторный", "пер Трамвайный",
+  "пер Транспортный", "пер Трудовой", "пер Тульский", "пер Тупиковый",
+  "пер Тургенева", "пер Тымовский", "пер Углегорский", "пер Ударный",
+  "пер Узкий", "пер Украинский", "пер Ульяновский", "пер Университетский",
+  "пер Уральский", "пер Урожайный", "пер Уссурийский", "пер Уфимский",
+  "пер Учебный", "пер Ушакова", "пер Фабричный", "пер Февральский",
+  "пер Фестивальный", "пер Физкультурный", "пер Флотский", "пер Фруктовый",
+  "пер Фрунзе", "пер Хабаровский", "пер Харьковский", "пер Хвойный",
+  "пер Херсонский", "пер Химиков", "пер Хлебный", "пер Холмский",
+  "пер Хороший", "пер Цветочный", "пер Целинный", "пер Центральный",
+  "пер Циолковского", "пер Чайковского", "пер Чапаева", "пер Челюскинцев",
+  "пер Черноморский", "пер Чернышевского", "пер Чехова", "пер Чистый",
+  "пер Читинский", "пер Чкалова", "пер Шахтёрский", "пер Шевченко",
+  "пер Широкий", "пер Школьный", "пер Шоссейный", "пер Щорса",
+  "пер Энергетиков", "пер Энтузиастов", "пер Юбилейный", "пер Южный",
+  "пер Южно-Сахалинский", "пер Яблоневый", "пер Ягодный", "пер Якутский",
+  "пер Ялтинский", "пер Янтарный", "пер Ярославский", "пер Ясный",
+  "пл-р Луговое", "пл-р Ново-Александровск", "пл-р Хомутово", "пл-р Дальнее",
+  "с Дальнее", "с Елочки", "с Ключи", "с Новая Деревня", "с Санаторное", "с Синегорск", "с Старорусское", "с Березняки"
+];
+
+const FMS_DATABASE = {
+  "650-001": "УМВД России по Сахалинской области",
+  "650-002": "ОУФМС России по Сахалинской области в г. Южно-Сахалинске",
+  "650-003": "ОВМ УМВД России по г. Южно-Сахалинску",
+  "650-004": "ОУФМС России по Сахалинской области в Корсаковском районе",
+  "650-005": "ОУФМС России по Сахалинской области в Холмском районе",
+  "650-006": "ОУФМС России по Сахалинской области в Долинском районе",
+  "650-007": "ОУФМС России по Сахалинской области в Анивском районе",
+  "650-008": "ОУФМС России по Сахалинской области в Невельском районе",
+  "650-009": "ОУФМС России по Сахалинской области в Поронайском районе",
+  "650-010": "ОУФМС России по Сахалинской области в Охинском районе",
+  "650-011": "ОУФМС России по Сахалинской области в Ногликском районе",
+  "650-012": "ОУФМС России по Сахалинской области в Углегорском районе",
+  "650-013": "ОУФМС России по Сахалинской области в Тымовском районе",
+  "650-014": "ОУФМС России по Сахалинской области в Александровск-Сахалинском районе",
+  "650-015": "ОУФМС России по Сахалинской области в Смирныховском районе",
+  "650-016": "ОУФМС России по Сахалинской области в Томаринском районе",
+  "650-017": "ОУФМС России по Сахалинской области в Макаровском районе",
+  "650-018": "ОУФМС России по Сахалинской области в Курильском районе",
+  "650-019": "ОУФМС России по Сахалинской области в Южно-Курильском районе",
+  "650-020": "ОУФМС России по Сахалинской области в Северо-Курильском районе",
+  "652-001": "ТП № 1 ОУФМС России по Сахалинской области в г. Южно-Сахалинске",
+  "652-002": "ТП № 2 ОУФМС России по Сахалинской области в г. Южно-Сахалинске",
+  "652-003": "ТП ОУФМС России по Сахалинской области в пгт. Луговое",
+  "652-004": "МП ОУФМС России по Сахалинской области в с. Дальнее",
+  "653-001": "Паспортно-визовым отделом УВД Сахалинской области",
+  "653-002": "УВД г. Южно-Сахалинска Сахалинской области",
+  "270-001": "УМВД России по Хабаровскому краю",
+  "270-002": "ОУФМС России по Хабаровскому краю в Центральном районе г. Хабаровска",
+  "270-003": "ОУФМС России по Хабаровскому краю в Железнодорожном районе г. Хабаровска",
+  "270-004": "ОУФМС России по Хабаровскому краю в Индустриальном районе г. Хабаровска",
+  "270-005": "ОУФМС России по Хабаровскому краю в Кировском районе г. Хабаровска",
+  "270-006": "ОУФМС России по Хабаровскому краю в Краснофлотском районе г. Хабаровска",
+  "270-007": "ОУФМС России по Хабаровскому краю в г. Комсомольске-на-Амуре",
+  "270-008": "ОУФМС России по Хабаровскому краю в Хабаровском районе"
+};
+
+let currentDocMode = "all";
+let termMode = "days";
+let customLogoDataUrl = "";
+
+const MODE_LABELS = {
+  offer: { dl: "Скачать КП (PDF)", sh: "Отправить КП", prefix: "КП_Инновации_Мебели" },
+  all: { dl: "Скачать весь пакет", sh: "Отправить пакет", prefix: "Пакет_Договор_Акт_Прил1" },
+  contract: { dl: "Скачать Договор", sh: "Отправить Договор", prefix: "Договор" },
+  act: { dl: "Скачать Акт (3 эт.)", sh: "Отправить Акт", prefix: "Акт_выполненных_работ" },
+  app1: { dl: "Скачать Прилож. № 1", sh: "Отправить Прилож. № 1", prefix: "Приложение_1" }
+};
+
+function setDocMode(mode) {
+  currentDocMode = mode;
+  document.querySelectorAll("#docModeTabs .doc-tab").forEach(btn => {
+    btn.classList.toggle("active", btn.getAttribute("data-mode") === mode);
+  });
+  document.getElementById("btnDownloadPdf").textContent = MODE_LABELS[mode].dl;
+  document.getElementById("btnSharePdf").textContent = MODE_LABELS[mode].sh;
+}
+
+function setTermMode(mode) {
+  termMode = mode;
+  document.getElementById("btnTermDays").classList.toggle("active", mode === "days");
+  document.getElementById("btnTermExact").classList.toggle("active", mode === "exact");
+  document.getElementById("termDaysWrap").classList.toggle("hidden", mode !== "days");
+  document.getElementById("termExactWrap").classList.toggle("hidden", mode !== "exact");
+  saveDraft();
+}
+
+function maskExactTermDate(el) {
+  maskDate(el);
+  const formatted = formatDateVerbose(el.value);
+  document.getElementById("exactTermHint").innerHTML = `В договоре: <b>«в срок до ${escapeHtml(formatted)} включительно...»</b>`;
+}
+
+let positions = [
+  { name: "Шкаф с фасадами", price: "", specs: "", photos: [] }
+];
+
+let services = [
+  { name: "Изготовление и упаковка", price: "" },
+  { name: "Доставка и подъём", price: "" },
+  { name: "Установка (монтаж)", price: "" },
+  { name: "Гарантия 12 месяцев", price: "" }
+];
+
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function renderPositions() {
+  const container = document.getElementById("positionsList");
+  container.innerHTML = "";
+  document.getElementById("posCountBadge").textContent = positions.length + " поз.";
+
+  positions.forEach((pos, idx) => {
+    const card = document.createElement("div");
+    card.className = "pos-card";
+
+    let thumbsHtml = "";
+    if (pos.photos && pos.photos.length > 0) {
+      thumbsHtml = `<div class="photo-grid">` + pos.photos.map((src, pIdx) => `
+        <div class="photo-thumb">
+          <img src="${src}" alt="Эскиз">
+          <button type="button" onclick="removePosPhoto(${idx}, ${pIdx})">×</button>
+        </div>
+      `).join("") + `</div>`;
+    }
+
+    card.innerHTML = `
+      <div class="pos-header">
+        <span>Позиция № ${idx + 1}</span>
+        ${positions.length > 1 ? `<button type="button" class="btn-del-pos" onclick="removePosition(${idx})">Удалить</button>` : ""}
+      </div>
+      <div class="row">
+        <div class="col" style="flex: 2;">
+          <label>Название (Гардеробная, Кухня...)</label>
+          <input type="text" value="${escapeHtml(pos.name)}" placeholder="Например: Гардеробная" oninput="positions[${idx}].name = this.value; saveDraft()">
+        </div>
+        <div class="col" style="flex: 1;">
+          <label>Цена (руб.)</label>
+          <input type="number" value="${escapeHtml(pos.price)}" placeholder="267700" oninput="positions[${idx}].price = this.value; recalc(); saveDraft()">
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:4px;">
+        <label>Характеристики (материалы, кромка, фурнитура, подсветка)</label>
+        <textarea placeholder="- корпус ЛДСП EGGER...&#10;- кромка 0.8 мм с 4-х сторон..." oninput="positions[${idx}].specs = this.value; saveDraft()">${escapeHtml(pos.specs)}</textarea>
+      </div>
+      <div class="photo-toolbar">
+        <label class="btn-photo">
+          <span>+ Добавить фото / эскиз</span>
+          <input type="file" accept="image/*" multiple class="hidden" onchange="handlePosPhotoUpload(${idx}, this)">
+        </label>
+        <span class="hint" style="margin:0;">Фото: ${pos.photos ? pos.photos.length : 0} шт.</span>
+      </div>
+      ${thumbsHtml}
+    `;
+    container.appendChild(card);
+  });
+}
+
+function addPosition() {
+  positions.push({ name: "", price: "", specs: "", photos: [] });
+  renderPositions();
+  saveDraft();
+}
+
+function removePosition(idx) {
+  positions.splice(idx, 1);
+  renderPositions();
+  recalc();
+  saveDraft();
+}
+
+function removePosPhoto(posIdx, photoIdx) {
+  positions[posIdx].photos.splice(photoIdx, 1);
+  renderPositions();
+  saveDraft();
+}
+
+async function handlePosPhotoUpload(posIdx, inputEl) {
+  const files = Array.from(inputEl.files || []);
+  if (!files.length) return;
+  for (const file of files) {
+    try {
+      const compressed = await compressImageFile(file, 950, 0.78);
+      positions[posIdx].photos.push(compressed);
+    } catch (e) {
+      alert("Не удалось обработать фото: " + e.message);
+    }
+  }
+  inputEl.value = "";
+  renderPositions();
+  saveDraft();
+}
+
+function compressImageFile(file, maxSide, quality) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        let w = img.width;
+        let h = img.height;
+        if (w > maxSide || h > maxSide) {
+          if (w > h) { h = Math.round(h * maxSide / w); w = maxSide; }
+          else { w = Math.round(w * maxSide / h); h = maxSide; }
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL("image/jpeg", quality));
+      };
+      img.onerror = () => reject(new Error("Ошибка чтения изображения"));
+      img.src = ev.target.result;
+    };
+    reader.onerror = () => reject(new Error("Ошибка чтения файла"));
+    reader.readAsDataURL(file);
+  });
+}
+
+function renderServices() {
+  const container = document.getElementById("servicesList");
+  container.innerHTML = "";
+  services.forEach((srv, idx) => {
+    const row = document.createElement("div");
+    row.className = "srv-row";
+    row.innerHTML = `
+      <input type="text" style="flex:2;" value="${escapeHtml(srv.name)}" placeholder="Услуга (напр. Доставка + подъём)" oninput="services[${idx}].name = this.value; saveDraft()">
+      <input type="number" style="flex:1;" value="${escapeHtml(srv.price)}" placeholder="0 ₽" oninput="services[${idx}].price = this.value; recalc(); saveDraft()">
+      <button type="button" class="btn-icon" onclick="removeService(${idx})">×</button>
+    `;
+    container.appendChild(row);
+  });
+}
+
+function addService() {
+  services.push({ name: "", price: "" });
+  renderServices();
+  saveDraft();
+}
+
+function removeService(idx) {
+  services.splice(idx, 1);
+  renderServices();
+  recalc();
+  saveDraft();
+}
+
+function formatMoney(num) { return Math.round(num || 0).toLocaleString("ru-RU"); }
+
+function getCalculatedTotal() {
+  const manual = parseFloat(document.getElementById("manualTotalOverride").value);
+  if (!isNaN(manual) && manual > 0) return manual;
+  const posSum = positions.reduce((acc, p) => acc + (parseFloat(p.price) || 0), 0);
+  const srvSum = services.reduce((acc, s) => acc + (parseFloat(s.price) || 0), 0);
+  return posSum + srvSum;
+}
+
+function recalc() {
+  const total = getCalculatedTotal();
+  const adv = Math.round(total * 0.7);
+  document.getElementById("advanceSum").value = adv || "";
+  updateLabels(total, adv);
+}
+
+function recalcManual() {
+  const total = getCalculatedTotal();
+  const adv = parseFloat(document.getElementById("advanceSum").value) || 0;
+  updateLabels(total, adv);
+}
+
+function updateLabels(total, adv) {
+  const rest = Math.max(0, total - adv);
+  document.getElementById("lblTotalSum").textContent = formatMoney(total) + " ₽";
+  document.getElementById("lblAdvance").textContent = formatMoney(adv) + " ₽";
+  document.getElementById("lblRest").textContent = formatMoney(rest) + " ₽";
+}
+function maskPassport(el) {
+  let digits = el.value.replace(/\D/g, "").slice(0, 10);
+  let res = "";
+  if (digits.length > 0) res += digits.slice(0, 2);
+  if (digits.length > 2) res += " " + digits.slice(2, 4);
+  if (digits.length > 4) res += " " + digits.slice(4, 10);
+  el.value = res;
+}
+
+function maskDate(el) {
+  let digits = el.value.replace(/\D/g, "").slice(0, 8);
+  let res = "";
+  if (digits.length > 0) res += digits.slice(0, 2);
+  if (digits.length > 2) res += "." + digits.slice(2, 4);
+  if (digits.length > 4) res += "." + digits.slice(4, 8);
+  el.value = res;
+}
+
+function maskDocDate(el) {
+  maskDate(el);
+  const formatted = formatDateVerbose(el.value);
+  const hint = document.getElementById("docDateHint");
+  const badge = document.getElementById("datePreviewBadge");
+  hint.innerHTML = `В документ подставится: <b>${escapeHtml(formatted)}</b>`;
+  if (el.value.length === 10) {
+    badge.textContent = formatted;
+    badge.className = "status-badge ok";
+  } else {
+    badge.textContent = "Открытая дата";
+    badge.className = "status-badge";
+  }
+}
+
+function maskPhone(el) {
+  let digits = el.value.replace(/\D/g, "");
+  if (!digits) { el.value = ""; return; }
+  if (digits[0] === "8" || digits[0] === "7") digits = "7" + digits.slice(1);
+  else digits = "7" + digits;
+  digits = digits.slice(0, 11);
+  let res = "+7";
+  if (digits.length > 1) res += " (" + digits.slice(1, 4);
+  if (digits.length >= 4) res += ")";
+  if (digits.length > 4) res += " " + digits.slice(4, 7);
+  if (digits.length > 7) res += "-" + digits.slice(7, 9);
+  if (digits.length > 9) res += "-" + digits.slice(9, 11);
+  el.value = res;
+}
+
+async function maskUnitCode(el) {
+  let digits = el.value.replace(/\D/g, "").slice(0, 6);
+  let res = "";
+  if (digits.length > 0) res += digits.slice(0, 3);
+  if (digits.length > 3) res += "-" + digits.slice(3, 6);
+  el.value = res;
+  if (res.length === 7) lookupUnitCode(res);
+}
+
+async function lookupUnitCode(code) {
+  const statusEl = document.getElementById("fmsStatus");
+  const issuedEl = document.getElementById("passIssued");
+  if (FMS_DATABASE[code]) {
+    issuedEl.value = FMS_DATABASE[code];
+    statusEl.textContent = "Найдено в базе";
+    statusEl.className = "status-badge ok";
+    saveDraft();
+    return;
+  }
+  statusEl.textContent = "Поиск отдела...";
+  try {
+    const resp = await fetch("https://suggestions.dadata.ru/suggestions/api/4_1/rs/suggest/fms_unit", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "Authorization": "Token " + getDaDataToken()
+      },
+      body: JSON.stringify({ query: code, count: 1 })
+    });
+    if (resp.ok) {
+      const data = await resp.json();
+      if (data.suggestions && data.suggestions.length > 0) {
+        issuedEl.value = data.suggestions[0].value;
+        statusEl.textContent = "Найдено по РФ";
+        statusEl.className = "status-badge ok";
+        saveDraft();
+        return;
+      }
+    } else if (resp.status === 403 || resp.status === 429) {
+      statusEl.textContent = "Лимит DaData";
+      statusEl.className = "status-badge";
+      return;
+    }
+  } catch (e) {}
+  statusEl.textContent = "Введите вручную";
+  statusEl.className = "status-badge";
+}
+
+async function handleInnInput(el) {
+  const digits = el.value.replace(/\D/g, "").slice(0, 12);
+  el.value = digits;
+  if (digits.length !== 12) return;
+  const statusEl = document.getElementById("ipLookupStatus");
+  statusEl.textContent = "Поиск ИП...";
+  try {
+    const resp = await fetch("https://suggestions.dadata.ru/suggestions/api/4_1/rs/findById/party", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "Authorization": "Token " + getDaDataToken()
+      },
+      body: JSON.stringify({ query: digits })
+    });
+    if (resp.ok) {
+      const data = await resp.json();
+      if (data.suggestions && data.suggestions.length > 0) {
+        const d = data.suggestions[0].data;
+        if (d.fio) {
+          const full = [d.fio.surname, d.fio.name, d.fio.patronymic].filter(Boolean).join(" ");
+          if (full) document.getElementById("ipFio").value = full;
+        } else if (data.suggestions[0].value) {
+          document.getElementById("ipFio").value = data.suggestions[0].value.replace(/^ИП\s+/i, "");
+        }
+        if (d.ogrn) document.getElementById("ipOgrn").value = d.ogrn;
+        statusEl.textContent = "ИП найдено!";
+        statusEl.className = "status-badge ok";
+        saveIp();
+        return;
+      }
+    }
+  } catch (e) {}
+  statusEl.textContent = "Не найдено по ИНН";
+}
+
+async function handleBikInput(el) {
+  const digits = el.value.replace(/\D/g, "").slice(0, 9);
+  el.value = digits;
+  if (digits.length !== 9) return;
+  const statusEl = document.getElementById("ipLookupStatus");
+  statusEl.textContent = "Поиск банка...";
+  try {
+    const resp = await fetch("https://suggestions.dadata.ru/suggestions/api/4_1/rs/findById/bank", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "Authorization": "Token " + getDaDataToken()
+      },
+      body: JSON.stringify({ query: digits })
+    });
+    if (resp.ok) {
+      const data = await resp.json();
+      if (data.suggestions && data.suggestions.length > 0) {
+        const s = data.suggestions[0];
+        if (s.value) document.getElementById("ipBankName").value = s.value;
+        if (s.data && s.data.correspondent_account) {
+          document.getElementById("ipKs").value = s.data.correspondent_account;
+        }
+        statusEl.textContent = "Банк найден!";
+        statusEl.className = "status-badge ok";
+        saveIp();
+        return;
+      }
+    }
+  } catch (e) {}
+  statusEl.textContent = "Банк не найден";
+}
+
+let addrTimer = null;
+function handleAddressInput(inputEl, boxId) {
+  clearTimeout(addrTimer);
+  const val = inputEl.value.trim();
+  const box = document.getElementById(boxId);
+  if (val.length < 2) { box.style.display = "none"; return; }
+
+  const parts = val.split(",");
+  const lastPart = parts[parts.length - 1].trim().toLowerCase();
+  const localMatches = lastPart.length >= 2
+    ? YUZHNO_STREETS.filter(st => st.toLowerCase().includes(lastPart)).slice(0, 6).map(st => {
+        const prefix = parts.length > 1 ? parts.slice(0, -1).join(",").trim() : "Сахалинская обл, г Южно-Сахалинск";
+        return `${prefix}, ${st}, д `;
+      })
+    : [];
+
+  if (localMatches.length > 0) renderSuggestList(box, inputEl, localMatches);
+  addrTimer = setTimeout(() => fetchAddressSuggestions(val, box, inputEl, localMatches), 260);
+}
+
+async function fetchAddressSuggestions(query, box, inputEl, fallbackList) {
+  try {
+    const resp = await fetch("https://suggestions.dadata.ru/suggestions/api/4_1/rs/suggest/address", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "Authorization": "Token " + getDaDataToken()
+      },
+      body: JSON.stringify({
+        query: query,
+        count: 6,
+        locations: [{ region_fias_id: "aea6280f-4648-460f-b8be-c2bc18923191" }]
+      })
+    });
+    if (resp.ok) {
+      const data = await resp.json();
+      if (data.suggestions && data.suggestions.length > 0) {
+        renderSuggestList(box, inputEl, data.suggestions.map(s => s.value));
+        return;
+      }
+    }
+  } catch (e) {}
+  if (!fallbackList || fallbackList.length === 0) box.style.display = "none";
+}
+
+function renderSuggestList(box, inputEl, itemsList) {
+  box.innerHTML = "";
+  itemsList.forEach(text => {
+    const div = document.createElement("div");
+    div.className = "suggest-item";
+    div.textContent = text;
+    div.onclick = () => {
+      inputEl.value = text;
+      box.style.display = "none";
+      if (inputEl.id === "installAddress") syncRegIfChecked();
+      saveDraft();
+      inputEl.focus();
+    };
+    box.appendChild(div);
+  });
+  box.style.display = "block";
+}
+
+document.addEventListener("click", (e) => {
+  if (!e.target.closest(".field") && !e.target.closest(".kp-field")) {
+    document.querySelectorAll(".suggest-box").forEach(b => b.style.display = "none");
+  }
+});
+
+function toggleSameAddress() {
+  const chk = document.getElementById("sameAddressCheck").checked;
+  const regInput = document.getElementById("custReg");
+  if (chk) {
+    regInput.value = document.getElementById("installAddress").value;
+    regInput.readOnly = true;
+    regInput.style.background = "#f1f5f9";
+  } else {
+    regInput.readOnly = false;
+    regInput.style.background = "#fff";
+  }
+}
+
+function syncRegIfChecked() {
+  if (document.getElementById("sameAddressCheck").checked) {
+    document.getElementById("custReg").value = document.getElementById("installAddress").value;
+  }
+}
+
+const IP_FIELDS = ["ipInn", "ipOgrn", "ipFio", "ipRs", "ipBik", "ipBankName", "ipKs", "ipPhone", "dadataToken"];
+
+function saveIp() {
+  const data = { customLogoDataUrl };
+  IP_FIELDS.forEach(id => { data[id] = document.getElementById(id).value; });
+  try { localStorage.setItem("mebel_ip_requisites_v3", JSON.stringify(data)); } catch (e) {}
+}
+
+function loadIp() {
+  try {
+    const raw = localStorage.getItem("mebel_ip_requisites_v3") || localStorage.getItem("mebel_ip_requisites_v2");
+    if (!raw) return;
+    const data = JSON.parse(raw);
+    IP_FIELDS.forEach(id => {
+      if (data[id] !== undefined && document.getElementById(id)) {
+        document.getElementById(id).value = data[id];
+      }
+    });
+    if (data.ipBank && !data.ipRs) document.getElementById("ipRs").value = data.ipBank;
+    if (data.customLogoDataUrl) {
+      customLogoDataUrl = data.customLogoDataUrl;
+      document.getElementById("btnResetLogo").classList.remove("hidden");
+      document.getElementById("logoStatusHint").textContent = "Загружен ваш собственный логотип для КП.";
+    }
+  } catch (e) {}
+}
+
+async function handleLogoUpload(inputEl) {
+  const file = inputEl.files && inputEl.files[0];
+  if (!file) return;
+  try {
+    customLogoDataUrl = await compressImageFile(file, 450, 0.85);
+    document.getElementById("btnResetLogo").classList.remove("hidden");
+    document.getElementById("logoStatusHint").textContent = "Загружен ваш собственный логотип для КП.";
+    saveIp();
+  } catch (e) {
+    alert("Ошибка загрузки логотипа: " + e.message);
+  }
+  inputEl.value = "";
+}
+
+function resetCustomLogo() {
+  customLogoDataUrl = "";
+  document.getElementById("btnResetLogo").classList.add("hidden");
+  document.getElementById("logoStatusHint").textContent = "По умолчанию используется ровный золотой шестиугольник «ИННОВАЦИИ МЕБЕЛИ».";
+  saveIp();
+}
+
+const DRAFT_KEY = "mebel_active_draft_v1";
+const ARCHIVE_KEY = "mebel_contracts_archive_v1";
+
+function collectFormState() {
+  return {
+    currentDocMode,
+    termMode,
+    docNum: document.getElementById("docNum").value,
+    docCity: document.getElementById("docCity").value,
+    docDate: document.getElementById("docDate").value,
+    workDays: document.getElementById("workDays").value,
+    workExactDate: document.getElementById("workExactDate").value,
+    manualTotalOverride: document.getElementById("manualTotalOverride").value,
+    advanceSum: document.getElementById("advanceSum").value,
+    installAddress: document.getElementById("installAddress").value,
+    custFio: document.getElementById("custFio").value,
+    custPhone: document.getElementById("custPhone").value,
+    custBirth: document.getElementById("custBirth").value,
+    passNum: document.getElementById("passNum").value,
+    passDate: document.getElementById("passDate").value,
+    passCode: document.getElementById("passCode").value,
+    passIssued: document.getElementById("passIssued").value,
+    sameAddressCheck: document.getElementById("sameAddressCheck").checked,
+    custReg: document.getElementById("custReg").value,
+    positions: JSON.parse(JSON.stringify(positions)),
+    services: JSON.parse(JSON.stringify(services))
+  };
+}
+
+function applyFormState(st) {
+  if (!st) return;
+  document.getElementById("docNum").value = st.docNum || getNextContractNumber();
+  document.getElementById("docCity").value = st.docCity || "г. Южно-Сахалинск";
+  document.getElementById("docDate").value = st.docDate || "";
+  maskDocDate(document.getElementById("docDate"));
+  document.getElementById("workDays").value = st.workDays || "45";
+  document.getElementById("workExactDate").value = st.workExactDate || "";
+  maskExactTermDate(document.getElementById("workExactDate"));
+  setTermMode(st.termMode || "days");
+
+  document.getElementById("manualTotalOverride").value = st.manualTotalOverride || "";
+  document.getElementById("installAddress").value = st.installAddress || "Сахалинская обл, г Южно-Сахалинск, ";
+  document.getElementById("custFio").value = st.custFio || "";
+  document.getElementById("custPhone").value = st.custPhone || "";
+  document.getElementById("custBirth").value = st.custBirth || "";
+  document.getElementById("passNum").value = st.passNum || "";
+  document.getElementById("passDate").value = st.passDate || "";
+  document.getElementById("passCode").value = st.passCode || "";
+  document.getElementById("passIssued").value = st.passIssued || "";
+  document.getElementById("sameAddressCheck").checked = !!st.sameAddressCheck;
+  document.getElementById("custReg").value = st.custReg || "";
+  toggleSameAddress();
+
+  positions = Array.isArray(st.positions) && st.positions.length ? st.positions : [{ name: "", price: "", specs: "", photos: [] }];
+  services = Array.isArray(st.services) ? st.services : [];
+  renderPositions();
+  renderServices();
+
+  if (st.advanceSum) {
+    document.getElementById("advanceSum").value = st.advanceSum;
+    recalcManual();
+  } else {
+    recalc();
+  }
+  setDocMode(st.currentDocMode || "all");
+}
+
+function saveDraft() {
+  try {
+    localStorage.setItem(DRAFT_KEY, JSON.stringify(collectFormState()));
+  } catch (e) {}
+}
+
+function loadDraft() {
+  try {
+    const raw = localStorage.getItem(DRAFT_KEY);
+    if (raw) {
+      applyFormState(JSON.parse(raw));
+      return true;
+    }
+  } catch (e) {}
+  return false;
+}
+
+function getArchive() {
+  try {
+    const raw = localStorage.getItem(ARCHIVE_KEY);
+    const list = raw ? JSON.parse(raw) : [];
+    return Array.isArray(list) ? list : [];
+  } catch (e) { return []; }
+}
+
+function saveArchive(list) {
+  try {
+    localStorage.setItem(ARCHIVE_KEY, JSON.stringify(list));
+  } catch (e) {
+    alert("Память браузера переполнена! Скачайте резервную копию базы и удалите старые договоры с фото.");
+  }
+}
+
+function parseDocNumberValue(numStr) {
+  const m = String(numStr || "").match(/\d+/);
+  return m ? parseInt(m[0], 10) : 0;
+}
+
+function getNextContractNumber() {
+  const list = getArchive();
+  if (!list.length) return "001";
+  let maxNum = 0;
+  let padLen = 3;
+  list.forEach(item => {
+    const raw = String(item.docNum || "").trim();
+    const digits = raw.replace(/\D/g, "");
+    if (digits.length > padLen) padLen = digits.length;
+    const val = parseDocNumberValue(raw);
+    if (val > maxNum) maxNum = val;
+  });
+  return String(maxNum + 1).padStart(padLen, "0");
+}
+
+function saveCurrentContractToArchive() {
+  if (!document.getElementById("chkSaveToArchive").checked) return;
+  const state = collectFormState();
+  const total = getCalculatedTotal();
+  const normNum = String(state.docNum || "").trim();
+  const normDate = String(state.docDate || "").trim();
+  const normFio = String(state.custFio || "").trim().toLowerCase();
+  const normTotal = Math.round(total);
+
+  let list = getArchive();
+  const existingIdx = list.findIndex(rec =>
+    String(rec.docNum || "").trim() === normNum &&
+    String(rec.docDate || "").trim() === normDate &&
+    String(rec.custFio || "").trim().toLowerCase() === normFio &&
+    Math.round(rec.totalSum || 0) === normTotal
+  );
+
+  const record = {
+    id: existingIdx >= 0 ? list[existingIdx].id : ("rec_" + Date.now()),
+    updatedAt: Date.now(),
+    docNum: normNum || "001",
+    docDate: normDate,
+    custFio: String(state.custFio || "").trim() || "Без ФИО",
+    totalSum: normTotal,
+    state: state
+  };
+
+  if (existingIdx >= 0) {
+    list[existingIdx] = record;
+  } else {
+    list.push(record);
+  }
+  saveArchive(list);
+  renderArchiveList();
+}
+
+function renderArchiveList() {
+  const list = getArchive();
+  document.getElementById("hdrArchiveCount").textContent = list.length;
+  document.getElementById("archiveCountBadge").textContent = list.length + " шт.";
+  const q = (document.getElementById("archiveSearch")?.value || "").trim().toLowerCase();
+
+  const sorted = list
+    .filter(item => !q || String(item.docNum).toLowerCase().includes(q) || String(item.custFio).toLowerCase().includes(q))
+    .sort((a, b) => {
+      const numA = parseDocNumberValue(a.docNum);
+      const numB = parseDocNumberValue(b.docNum);
+      if (numA !== numB) return numB - numA;
+      if (String(a.docNum) !== String(b.docNum)) return String(b.docNum).localeCompare(String(a.docNum));
+      return (b.updatedAt || 0) - (a.updatedAt || 0);
+    });
+
+  const container = document.getElementById("archiveListContainer");
+  if (!sorted.length) {
+    container.innerHTML = `<div class="hint" style="padding:8px 0;">Архив пуст. При скачивании или отправке Договора с включённой галочкой запись появится здесь.</div>`;
+    return;
+  }
+
+  container.innerHTML = "";
+  sorted.forEach(rec => {
+    const dt = new Date(rec.updatedAt || Date.now());
+    const timeStr = dt.toLocaleDateString("ru-RU") + " " + dt.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+    const docDateLabel = rec.docDate ? `от ${rec.docDate}` : "открытая дата";
+    const div = document.createElement("div");
+    div.className = "archive-item";
+    div.innerHTML = `
+      <div class="archive-info" onclick="openArchiveRecord('${rec.id}')">
+        <div class="archive-title">Договор № ${escapeHtml(rec.docNum)} (${docDateLabel}) — ${formatMoney(rec.totalSum)} ₽</div>
+        <div class="archive-meta">${escapeHtml(rec.custFio)} • сохр. ${timeStr}</div>
+      </div>
+      <div class="archive-btns">
+        <button type="button" class="btn-open-arch" onclick="openArchiveRecord('${rec.id}')">Открыть</button>
+        <button type="button" class="btn-del-arch" onclick="deleteArchiveRecord('${rec.id}')" title="Удалить">×</button>
+      </div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function openArchiveRecord(id) {
+  const rec = getArchive().find(r => r.id === id);
+  if (!rec || !rec.state) return;
+  applyFormState(rec.state);
+  saveDraft();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function deleteArchiveRecord(id) {
+  if (!confirm("Удалить эту запись из архива?")) return;
+  const list = getArchive().filter(r => r.id !== id);
+  saveArchive(list);
+  renderArchiveList();
+}
+
+function exportBackup() {
+  const payload = {
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    ipRequisites: JSON.parse(localStorage.getItem("mebel_ip_requisites_v3") || "{}"),
+    archive: getArchive()
+  };
+  const blob = new Blob([JSON.stringify(payload)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  const dateTag = new Date().toISOString().slice(0, 10);
+  a.href = url;
+  a.download = `Mebel_Base_${dateTag}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function importBackup(inputEl) {
+  const file = inputEl.files && inputEl.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    try {
+      const data = JSON.parse(ev.target.result);
+      if (data.ipRequisites && Object.keys(data.ipRequisites).length > 0) {
+        localStorage.setItem("mebel_ip_requisites_v3", JSON.stringify(data.ipRequisites));
+        loadIp();
+      }
+      if (Array.isArray(data.archive)) {
+        const current = getArchive();
+        const existingIds = new Set(current.map(x => x.id));
+        data.archive.forEach(item => {
+          if (!existingIds.has(item.id)) current.push(item);
+        });
+        saveArchive(current);
+        renderArchiveList();
+      }
+      alert("Резервная копия успешно загружена!");
+    } catch (e) {
+      alert("Ошибка чтения файла базы: " + e.message);
+    }
+  };
+  reader.readAsText(file);
+  inputEl.value = "";
+}
+
+function scrollToArchive() {
+  document.getElementById("cardArchive").scrollIntoView({ behavior: "smooth" });
+}
+
+function startNewOrder() {
+  if (!confirm("Начать новый заказ? Текущая форма очистится, а номер договора увеличится автоматически.")) return;
+  const nextNum = getNextContractNumber();
+  positions = [{ name: "", price: "", specs: "", photos: [] }];
+  services = [
+    { name: "Изготовление и упаковка", price: "" },
+    { name: "Доставка и подъём", price: "" },
+    { name: "Установка (монтаж)", price: "" },
+    { name: "Гарантия 12 месяцев", price: "" }
+  ];
+  applyFormState({
+    currentDocMode: currentDocMode,
+    termMode: "days",
+    docNum: nextNum,
+    docCity: "г. Южно-Сахалинск",
+    docDate: "",
+    workDays: "45",
+    workExactDate: "",
+    manualTotalOverride: "",
+    advanceSum: "",
+    installAddress: "Сахалинская обл, г Южно-Сахалинск, ",
+    custFio: "",
+    custPhone: "",
+    custBirth: "",
+    passNum: "",
+    passDate: "",
+    passCode: "",
+    passIssued: "",
+    sameAddressCheck: false,
+    custReg: "",
+    positions: positions,
+    services: services
+  });
+  saveDraft();
+}
+function getShortFio(fullFio) {
+  const parts = (fullFio || "").trim().split(/\s+/);
+  if (parts.length === 0 || !parts[0]) return "";
+  let res = parts[0];
+  if (parts[1]) res += " " + parts[1][0].toUpperCase() + ".";
+  if (parts[2]) res += parts[2][0].toUpperCase() + ".";
+  return res;
+}
+
+function cleanAddressTail(rawAddr) {
+  let s = (rawAddr || "").trim();
+  s = s.replace(/,\s*д\s*$/i, "");
+  s = s.replace(/,+$/, "");
+  return s.trim();
+}
+
+function getFileName(modeOverride) {
+  const activeMode = modeOverride || currentDocMode;
+  const prefix = MODE_LABELS[activeMode].prefix;
+  const docNum = (document.getElementById("docNum").value.trim() || "001").replace(/[^a-zA-Zа-яА-Я0-9_-]/g, "_");
+  const fio = getShortFio(document.getElementById("custFio").value).replace(/[^a-zA-Zа-яА-Я0-9_-]/g, "_");
+  if (activeMode === "offer") {
+    return fio ? `${prefix}_${fio}.pdf` : `${prefix}.pdf`;
+  }
+  return fio ? `${prefix}_${docNum}_${fio}.pdf` : `${prefix}_${docNum}.pdf`;
+}
+
+function hasAnyPhotos() {
+  return positions.some(pos => Array.isArray(pos.photos) && pos.photos.length > 0);
+}
+
+function getBrandLogoNode() {
+  if (customLogoDataUrl) {
+    return { image: customLogoDataUrl, fit: [108, 96], alignment: "left" };
+  }
+  return {
+    width: 108,
+    svg: `<svg width="108" height="96" viewBox="0 0 108 96" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="54,3 98,25 98,71 54,93 10,71 10,25" fill="#fcfaf5" stroke="#b8860b" stroke-width="2.2"/>
+      <polygon points="54,8 93,28 93,68 54,88 15,68 15,28" fill="none" stroke="#d4af37" stroke-width="0.9"/>
+      <rect x="27" y="21" width="54" height="24" fill="none" stroke="#1e293b" stroke-width="1.3"/>
+      <line x1="44" y1="21" x2="44" y2="45" stroke="#1e293b" stroke-width="1.1"/>
+      <line x1="64" y1="21" x2="64" y2="45" stroke="#1e293b" stroke-width="1.1"/>
+      <line x1="27" y1="27" x2="44" y2="27" stroke="#b8860b" stroke-width="1"/>
+      <line x1="27" y1="33" x2="44" y2="33" stroke="#b8860b" stroke-width="1"/>
+      <line x1="27" y1="39" x2="44" y2="39" stroke="#b8860b" stroke-width="1"/>
+      <line x1="64" y1="27" x2="81" y2="27" stroke="#b8860b" stroke-width="1"/>
+      <line x1="64" y1="33" x2="81" y2="33" stroke="#b8860b" stroke-width="1"/>
+      <line x1="64" y1="39" x2="81" y2="39" stroke="#b8860b" stroke-width="1"/>
+      <line x1="45" y1="25" x2="63" y2="25" stroke="#b8860b" stroke-width="1.4"/>
+      <path d="M51,29 L54,26 L57,29 Z" fill="none" stroke="#1e293b" stroke-width="1"/>
+      <line x1="54" y1="29" x2="54" y2="37" stroke="#1e293b" stroke-width="1"/>
+      <line x1="17" y1="48" x2="91" y2="48" stroke="#b8860b" stroke-width="1.4"/>
+      <text x="54" y="60" font-family="Roboto, sans-serif" font-size="8.0" font-weight="bold" fill="#0f172a" text-anchor="middle" letter-spacing="0.4">ИННОВАЦИИ</text>
+      <text x="54" y="71" font-family="Roboto, sans-serif" font-size="8.0" font-weight="bold" fill="#b8860b" text-anchor="middle" letter-spacing="0.6">МЕБЕЛИ</text>
+    </svg>`
+  };
+}
+
+function buildSpecBlocks(withVisuals) {
+  const blocks = [];
+  const validPos = positions.filter(p => (p.name || "").trim() || (p.specs || "").trim() || (p.photos && p.photos.length));
+
+  validPos.forEach((pos, idx) => {
+    const title = (pos.name || "").trim() || `Изделие № ${idx + 1}`;
+    const priceVal = parseFloat(pos.price) || 0;
+    const priceLabel = priceVal > 0 ? `${formatMoney(priceVal)} руб.` : "";
+    const specLines = (pos.specs || "").split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+
+    const cardStack = [
+      {
+        table: {
+          widths: ["*", "auto"],
+          body: [[
+            { text: `${idx + 1}. ${title}`, bold: true, fontSize: 10.5, color: "#0f172a", border: [false, false, false, true], borderColor: ["", "", "", "#cbd5e1"], margin: [0, 2, 0, 3] },
+            { text: priceLabel, bold: true, fontSize: 10.5, color: "#1a56db", alignment: "right", border: [false, false, false, true], borderColor: ["", "", "", "#cbd5e1"], margin: [0, 2, 0, 3] }
+          ]]
+        }
+      }
+    ];
+
+    if (specLines.length > 0) {
+      cardStack.push({
+        margin: [6, 5, 0, 4],
+        stack: specLines.map(line => ({
+          text: line.startsWith("-") || line.startsWith("•") ? line : `•  ${line}`,
+          fontSize: 9.2,
+          margin: [0, 1, 0, 1]
+        }))
+      });
+    } else {
+      cardStack.push({
+        text: withVisuals ? "Характеристики согласно эскизу / визуализации." : "Характеристики согласно спецификации.",
+        fontSize: 9,
+        italics: true,
+        color: "#64748b",
+        margin: [6, 4, 0, 4]
+      });
+    }
+
+    if (withVisuals && pos.photos && pos.photos.length > 0) {
+      if (pos.photos.length === 1) {
+        cardStack.push({
+          image: pos.photos[0],
+          fit: [485, 340],
+          alignment: "center",
+          margin: [0, 6, 0, 2]
+        });
+      } else {
+        const photoRows = [];
+        for (let i = 0; i < pos.photos.length; i += 2) {
+          const leftImg = { image: pos.photos[i], fit: [238, 200], alignment: "center" };
+          const rightImg = pos.photos[i + 1]
+            ? { image: pos.photos[i + 1], fit: [238, 200], alignment: "center" }
+            : { text: "" };
+          photoRows.push([leftImg, rightImg]);
+        }
+        cardStack.push({
+          margin: [0, 6, 0, 2],
+          table: { widths: ["50%", "50%"], body: photoRows },
+          layout: "noBorders"
+        });
+      }
+    }
+
+    blocks.push({
+      unbreakable: true,
+      margin: [0, 0, 0, 10],
+      table: {
+        widths: ["*"],
+        body: [[{
+          margin: [8, 6, 8, 6],
+          fillColor: "#f8fafc",
+          stack: cardStack
+        }]]
+      },
+      layout: {
+        hLineColor: () => "#cbd5e1",
+        vLineColor: () => "#cbd5e1"
+      }
+    });
+  });
+
+  const validSrv = services.filter(s => (s.name || "").trim());
+  if (validSrv.length > 0) {
+    const srvRows = validSrv.map(s => {
+      const pVal = parseFloat(s.price) || 0;
+      return [
+        { text: `•  ${s.name.trim()}`, fontSize: 9.3, margin: [4, 2, 0, 2] },
+        { text: pVal > 0 ? `${formatMoney(pVal)} руб.` : "включено", fontSize: 9.3, bold: pVal > 0, alignment: "right", margin: [0, 2, 4, 2] }
+      ];
+    });
+    blocks.push({
+      unbreakable: true,
+      margin: [0, 2, 0, 10],
+      stack: [
+        { text: "Дополнительные работы и условия:", bold: true, fontSize: 10, margin: [0, 0, 0, 4] },
+        {
+          table: { widths: ["*", "auto"], body: srvRows },
+          layout: "lightHorizontalLines"
+        }
+      ]
+    });
+  }
+
+  return blocks;
+}
+
+function buildBankRequisitesString() {
+  const rs = document.getElementById("ipRs").value.trim();
+  const bik = document.getElementById("ipBik").value.trim();
+  const bank = document.getElementById("ipBankName").value.trim();
+  const ks = document.getElementById("ipKs").value.trim();
+  const parts = [];
+  if (rs) parts.push(`Р/с: ${rs}`);
+  if (bank) parts.push(`Банк: ${bank}`);
+  if (bik) parts.push(`БИК: ${bik}`);
+  if (ks) parts.push(`К/с: ${ks}`);
+  return parts.length > 0 ? parts.join("\n") : "Р/с: ____________________________________";
+}
+
+function buildTermClauseText(workDays, exactTermFormatted) {
+  if (termMode === "exact") {
+    return `3.1. Исполнитель обязуется изготовить, доставить и установить Мебель в срок до ${exactTermFormatted} включительно, при условии соблюдения Заказчиком порядка оплаты, предусмотренного в п. 2.2 Договора (при условии своевременного внесения аванса в день подписания Договора).`;
+  }
+  return `3.1. Исполнитель обязуется изготовить, доставить и установить Мебель в срок ${workDays} календарных дней с даты подписания договора, при условии соблюдения Заказчиком порядка оплаты, предусмотренного в п. 2.2.`;
+}
+
+function buildOfferTermNote(workDays, exactTermFormatted) {
+  if (termMode === "exact") {
+    return `Срок изготовления, доставки и установки: до ${exactTermFormatted} включительно (при условии своевременного внесения предоплаты). Гарантия — 12 месяцев.`;
+  }
+  return `Срок изготовления: ${workDays} календарных дней с момента внесения предоплаты. Гарантия — 12 месяцев.`;
+}
+
+function buildPdfDefinition(modeOverride) {
+  const mode = modeOverride || currentDocMode;
+  const withVisuals = hasAnyPhotos();
+  const docNum = document.getElementById("docNum").value.trim() || "____";
+  const docCity = document.getElementById("docCity").value.trim() || "г. Южно-Сахалинск";
+  const docDate = formatDateVerbose(document.getElementById("docDate").value, "« ___ » ____________ 202_ г.");
+  const workDays = document.getElementById("workDays").value.trim() || "45";
+  const exactTermFormatted = formatDateVerbose(document.getElementById("workExactDate").value, "« ___ » ____________ 202_ г.");
+
+  const validPosNames = positions.map(p => (p.name || "").trim()).filter(Boolean);
+  const itemsInline = validPosNames.length > 0 ? validPosNames.join(", ") : "________________________________________";
+  const actItemsList = validPosNames.length > 0
+    ? validPosNames.map(i => ({ text: `•  ${i};`, margin: [14, 1, 0, 1] }))
+    : [{ text: "•  ________________________________________________;", margin: [14, 1, 0, 1] }];
+
+  const total = getCalculatedTotal();
+  const adv = parseFloat(document.getElementById("advanceSum").value) || 0;
+  const rest = Math.max(0, total - adv);
+
+  const totalStr = total > 0 ? formatMoney(total) : "__________";
+  const advStr = total > 0 ? formatMoney(adv) : "__________";
+  const restStr = total > 0 ? formatMoney(rest) : "__________";
+
+  let installAddr = cleanAddressTail(document.getElementById("installAddress").value);
+  if (!installAddr) installAddr = "________________________________________";
+
+  const custFioRaw = document.getElementById("custFio").value.trim();
+  const custFio = custFioRaw || "____________________________________";
+  const custShort = getShortFio(custFioRaw) || "________________";
+  const custBirth = formatDateVerbose(document.getElementById("custBirth").value, "« ___ » __________ ____ г.");
+  const custPhone = document.getElementById("custPhone").value.trim() || "____________________";
+  const passNum = document.getElementById("passNum").value.trim() || "____ ______";
+  const passDate = formatDateVerbose(document.getElementById("passDate").value, "« ___ » __________ ____ г.");
+  const passCode = document.getElementById("passCode").value.trim() || "___-___";
+  const passIssued = document.getElementById("passIssued").value.trim() || "____________________________________";
+  let custReg = cleanAddressTail(document.getElementById("custReg").value);
+  if (!custReg) custReg = "____________________________________";
+
+  const ipFioRaw = document.getElementById("ipFio").value.trim();
+  const ipShort = ipFioRaw || "________________________";
+  const ipFull = ipFioRaw ? `Индивидуальный предприниматель ${ipFioRaw}` : "Индивидуальный предприниматель ________________________";
+  const ipSign = getShortFio(ipFioRaw) || "________________";
+  const ipInn = document.getElementById("ipInn").value.trim() || "____________________";
+  const ipOgrn = document.getElementById("ipOgrn").value.trim() || "____________________";
+  const ipBankBlock = buildBankRequisitesString();
+  const ipPhone = document.getElementById("ipPhone").value.trim() || "____________________";
+
+  const p = (txt) => ({ text: txt, style: "bodyP" });
+  const h = (txt) => ({ text: txt, style: "secH" });
+  const bullet = (txt) => ({ text: `•  ${txt}`, style: "bulletP" });
+
+  const visualDisclaimerBlock = withVisuals ? {
+    text: "Примечание: визуализация (эскиз) носит концептуальный характер и определяет общую конфигурацию, конструктив, габаритные размеры и взаимное расположение элементов Мебели. Оттенки цветов и текстур материалов на экране или при печати могут незначительно отличаться от реальных образцов; окончательный цвет и фактура определяются по физическим образцам (артикулам) материалов, указанным в спецификации.",
+    fontSize: 8.2,
+    italics: true,
+    color: "#475569",
+    alignment: "justify",
+    margin: [0, 2, 0, 8]
+  } : { text: "" };
+
+  const offerContent = [
+    {
+      columns: [
+        getBrandLogoNode(),
+        {
+          width: "*",
+          alignment: "center",
+          margin: [6, 10, 6, 0],
+          stack: [
+            { text: "КОРПУСНАЯ МЕБЕЛЬ НА ЗАКАЗ", fontSize: 10.5, bold: true, color: "#0f172a" },
+            { text: "по индивидуальным размерам", fontSize: 9.2, italics: true, color: "#b8860b", margin: [0, 1, 0, 5] },
+            { text: "КОММЕРЧЕСКОЕ ПРЕДЛОЖЕНИЕ", fontSize: 12.5, bold: true, color: "#1a56db" }
+          ]
+        },
+        {
+          width: 145,
+          alignment: "right",
+          margin: [0, 10, 0, 0],
+          stack: [
+            { text: `ИП ${ipShort}`, fontSize: 8.8, bold: true },
+            { text: `Тел.: ${ipPhone}`, fontSize: 8.8, margin: [0, 2, 0, 2] },
+            { text: `Дата: ${docDate}`, fontSize: 8.5, color: "#64748b" }
+          ]
+        }
+      ],
+      margin: [0, 0, 0, 10]
+    },
+    {
+      table: {
+        widths: ["*"],
+        body: [[{
+          fillColor: "#eff6ff",
+          margin: [8, 6, 8, 6],
+          border: [true, false, false, false],
+          borderColor: ["#1a56db", "", "", ""],
+          stack: [
+            { text: `Заказчик: ${custFioRaw || "не указан"}   |   Тел.: ${custPhone}`, fontSize: 9.5, bold: true },
+            { text: `Адрес объекта: ${installAddr}`, fontSize: 9, margin: [0, 2, 0, 0] }
+          ]
+        }]]
+      },
+      margin: [0, 0, 0, 10]
+    },
+    ...buildSpecBlocks(withVisuals),
+    visualDisclaimerBlock,
+    {
+      unbreakable: true,
+      table: {
+        widths: ["*"],
+        body: [[{
+          fillColor: "#f1f5f9",
+          margin: [10, 8, 10, 8],
+          stack: [
+            {
+              columns: [
+                { text: "ИТОГО ПО ПРЕДЛОЖЕНИЮ:", bold: true, fontSize: 11 },
+                { text: `${totalStr} рублей`, bold: true, fontSize: 12, color: "#1a56db", alignment: "right" }
+              ]
+            },
+            {
+              text: `Условия оплаты: 70% (${advStr} руб.) — предоплата при запуске в работу; 30% (${restStr} руб.) — на момент доставки мебели.`,
+              fontSize: 9.5,
+              margin: [0, 5, 0, 2]
+            },
+            {
+              text: buildOfferTermNote(workDays, exactTermFormatted),
+              fontSize: 9,
+              color: "#475569"
+            }
+          ]
+        }]]
+      }
+    }
+  ];
+
+  const subjectClause11 = withVisuals
+    ? `1.1. Исполнитель по заданным Заказчиком размерам и на основании его требований и пожеланий обязуется изготовить, доставить и установить: ${itemsInline}, согласно визуализации и спецификации (Приложение № 1), являющейся неотъемлемой частью настоящего Договора (далее — «Мебель»).`
+    : `1.1. Исполнитель по заданным Заказчиком размерам и на основании его требований и пожеланий обязуется изготовить, доставить и установить: ${itemsInline}, согласно спецификации (Приложение № 1), являющейся неотъемлемой частью настоящего Договора (далее — «Мебель»).`;
+
+  const visualClause13 = withVisuals
+    ? [p("1.3. Визуализация (эскиз), приведённая в Приложении № 1, носит концептуальный характер и определяет общую конфигурацию, конструктив, габаритные размеры и взаимное расположение элементов Мебели. Оттенки цветов и текстур материалов на экране или при печати могут незначительно отличаться от реальных образцов; окончательный цвет и фактура определяются по физическим образцам (артикулам) материалов, указанным в спецификации. Внутренний крепёж, технологические зазоры и деталировка, не отображённые на эскизе, выполняются Исполнителем согласно стандартам мебельного производства.")]
+    : [];
+
+  const contractContent = [
+    { text: `ДОГОВОР № ${docNum}`, style: "docTitle" },
+    { text: "НА ОКАЗАНИЕ УСЛУГ ПО ИЗГОТОВЛЕНИЮ МЕБЕЛИ", style: "docSub" },
+    {
+      columns: [
+        { text: docCity, width: "*" },
+        { text: docDate, width: "auto", alignment: "right" }
+      ],
+      margin: [0, 0, 0, 8]
+    },
+
+    p(`Индивидуальный предприниматель ${ipShort}, именуемый в дальнейшем «Исполнитель», с одной стороны, и ${custFio}, именуемый(ая) в дальнейшем «Заказчик», с другой стороны, вместе именуемые «Стороны», заключили настоящий договор (далее – Договор) о нижеследующем:`),
+
+    h("1. ПРЕДМЕТ ДОГОВОРА"),
+    p(subjectClause11),
+    p("1.2. Заказчик обязуется принять Мебель и оплатить её изготовление, доставку и установку в порядке и на условиях, предусмотренных настоящим договором."),
+    ...visualClause13,
+
+    h("2. ЦЕНА И ПОРЯДОК РАСЧЕТОВ"),
+    p(`2.1. Общая стоимость изготовления, доставки и установки Мебели составляет ${totalStr} рублей и является фиксированной, изменению не подлежит. Адрес установки: ${installAddr}.`),
+    p(`2.2. Оплата по настоящему договору производится следующим образом: аванс в размере 70% от общей суммы ${advStr} р. вносится Заказчиком в день подписания настоящего договора; оставшаяся сумма в размере 30% от общей суммы ${restStr} р. оплачивается Заказчиком на момент доставки Мебели до Заказчика по указанному адресу.`),
+    p("2.3. В предмет настоящего договора не входит вынос мусора, после окончания монтажа Мебели (остатки элементов изделия, пыль, коробки, в которых была доставлена Мебель). Оплачивается отдельно, по согласованию сторон."),
+
+    h("3. СРОКИ ИЗГОТОВЛЕНИЯ, ДОСТАВКИ И УСТАНОВКИ"),
+    p(buildTermClauseText(workDays, exactTermFormatted)),
+    p("3.2. Любые изменения сроков, указанных в настоящем разделе, действительны только при их оформлении в письменной форме и подписании уполномоченными представителями обеих сторон."),
+
+    h("4. УСТАНОВКА МЕБЕЛИ"),
+    p("4.1. К моменту доставки Мебели Заказчик обязан подготовить помещение для её установки в соответствии со следующими требованиями:"),
+    bullet("помещение должно быть очищено от мусора и свободно от старой мебели или иных предметов, препятствующих монтажу;"),
+    bullet("в помещении должно быть проведено и исправно работать электричество;"),
+    bullet("во время проведения монтажных работ посторонние лица и животные не должны мешать работе монтажной бригады."),
+    p("4.2. В случае ненадлежащей подготовки помещения, повлекшей задержку или дополнительные работы, все связанные с этим расходы возлагаются на Заказчика, если иное не согласовано сторонами."),
+    p("4.3. Установка мебели производится только в полностью подготовленном помещении. Под подготовленным помещением понимается помещение, отвечающее следующим требованиям:"),
+    bullet("полы должны быть выполнены с уклоном не более 2 (двух) градусов;"),
+    bullet("стены, полы и потолки должны быть выровнены и составлять между собой угол равный 90 градусов;"),
+    bullet("стены должны быть приспособлены для крепления мебели в случае необходимости."),
+    p("4.4. При установке мебели в неподготовленном помещении, допускаются отклонения от первоначальной конструкции, т.е. появление зазоров между корпусом, полками и стеной, потолком или полом."),
+    p("4.5. Установка Мебели не включает выполнение сантехнических, электромонтажных работ, а также работ по подключению плит, духовых шкафов, вытяжек и иной бытовой техники, если иное прямо не предусмотрено в Спецификации (Приложение № 1) к настоящему Договору. Подключение светотехнического оборудования и бытовой техники, указанных в Приложении № 1, производится Исполнителем исключительно к существующим исправным точкам подключения (розеткам, выводам коммуникаций), подготовленным Заказчиком."),
+
+    h("5. ПОРЯДОК ПРИЕМКИ И ПЕРЕДАЧИ МЕБЕЛИ"),
+    p("5.1. Передача комплекта Мебели и приёмка выполненных работ по сборке и установке осуществляются поэтапно путём подписания сторонами соответствующих разделов Акта выполненных работ."),
+    p("5.2. Заказчик обязан осмотреть Мебель в момент передачи, проверить её комплектность, качество сборки. Приемку качества Мебели Заказчик осуществляет визуально в следующих условиях: в помещении с рассеянным дневным или искусственным освещением (соответствующим дневному свету), на расстоянии не ближе 600 мм к поверхности Мебели, без применения увеличительных средств и специальных осветительных приборов (согласно ГОСТ 16371-2014)."),
+    p("5.3. В случае выявления недостатков Заказчик обязан указать их в Акте выполненных работ. Исполнитель обязуется устранить указанные недостатки в течение 20 рабочих дней."),
+    p("5.4. Подписание Раздела III Акта выполненных работ подтверждает, что Мебель передана Заказчику в полном объёме, установлена надлежащим образом и не имеет видимых недостатков, за исключением тех, которые указаны в акте."),
+    p("5.5. После подписания Акта выполненных работ претензии к качеству, комплектации и внешнему виду Мебели Исполнитель не принимает, за исключением скрытых дефектов, которые не могли быть обнаружены при осмотре."),
+    p("5.6. Если Заказчик отказывается подписывать Акт выполненных работ без указания причин либо не предоставляет перечень замечаний при приёмке, Мебель считается принятой Заказчиком в полном объёме и надлежащего качества. В этом случае Исполнитель делает в Акте отметку об отказе Заказчика от подписи и фиксирует результат выполненных работ фото- или видеосъёмкой."),
+
+    h("6. ОТВЕТСТВЕННОСТЬ СТОРОН"),
+    p("6.1. За неисполнение либо ненадлежащее исполнение обязательств по настоящему договору стороны несут ответственность в соответствии с законодательством РФ и условиями настоящего договора."),
+    p("6.2. В случае задержки изготовления Мебели Исполнитель уплачивает Заказчику неустойку в размере 0,1% от цены договора за каждый день просрочки, но не более общей стоимости Мебели."),
+    p("6.3. В случае задержки Заказчиком окончательного платежа он уплачивает Исполнителю неустойку в размере 0,1% от цены договора за каждый день просрочки, но не более общей стоимости Мебели."),
+
+    h("7. ГАРАНТИЙНЫЙ СРОК"),
+    p("7.1. Исполнитель предоставляет гарантию на изготовленную и установленную Мебель сроком на 12 месяцев с даты подписания Раздела III Акта выполненных работ."),
+    p("7.2. В течение гарантийного срока Исполнитель обязуется безвозмездно устранять выявленные недостатки, возникшие по его вине."),
+    p("7.3. Гарантия не распространяется на:"),
+    bullet("повреждения, возникшие вследствие неправильной эксплуатации или использования Мебели не по назначению;"),
+    bullet("механические повреждения, вызванные действиями Заказчика или третьих лиц;"),
+    bullet("дефекты, возникшие вследствие воздействия влаги, огня, химических веществ или иных внешних факторов."),
+    p("7.4. Все работы по устранению недостатков в рамках гарантийного срока выполняются Исполнителем в разумный срок, согласованный сторонами."),
+
+    h("8. ФОРС-МАЖОР"),
+    p("8.1. Стороны освобождаются от ответственности за частичное или полное неисполнение обязательств по настоящему договору, если оно явилось следствием обстоятельств непреодолимой силы (форс‑мажор), возникших после подписания договора, которые стороны не могли предвидеть или предотвратить (пожар, наводнение, землетрясение, военные действия, акты органов власти и др.)."),
+    p("8.2. Сторона, для которой создалась невозможность исполнения обязательств, обязана незамедлительно уведомить другую сторону о наступлении и прекращении форс‑мажорных обстоятельств."),
+
+    h("9. СРОК ДЕЙСТВИЯ ДОГОВОРА"),
+    p("9.1. Настоящий договор вступает в силу с момента его подписания обеими сторонами и действует до полного исполнения обязательств."),
+    p("9.2. Договор считается исполненным после подписания сторонами Акта выполненных работ (либо наступления условий, предусмотренных п. 5.6 Договора)."),
+
+    h("10. ЗАКЛЮЧИТЕЛЬНЫЕ ПОЛОЖЕНИЯ"),
+    p("10.1. Любые изменения и дополнения к настоящему договору действительны только при наличии письменного соглашения сторон."),
+    p("10.2. Ни одна из сторон не имеет права передавать третьим лицам права и обязанности по настоящему договору без письменного согласия другой стороны."),
+    p("10.3. Споры, возникающие в связи с исполнением настоящего договора, разрешаются в судебном порядке по месту нахождения Исполнителя."),
+    p("10.4. Настоящий договор составлен в двух экземплярах, имеющих одинаковую юридическую силу: по одному экземпляру для каждой из сторон."),
+
+    {
+      unbreakable: true,
+      margin: [0, 6, 0, 0],
+      stack: [
+        { text: "РЕКВИЗИТЫ И ПОДПИСИ СТОРОН", style: "secH" },
+        {
+          table: {
+            widths: ["50%", "50%"],
+            dontBreakRows: true,
+            body: [[
+              {
+                margin: [5, 5, 5, 5],
+                fontSize: 8.6,
+                stack: [
+                  { text: "ИСПОЛНИТЕЛЬ", style: "reqHead" },
+                  { text: ipFull, bold: true, margin: [0, 0, 0, 2] },
+                  { text: `ИНН: ${ipInn}`, margin: [0, 0, 0, 2] },
+                  { text: `ОГРНИП: ${ipOgrn}`, margin: [0, 0, 0, 2] },
+                  { text: ipBankBlock, margin: [0, 0, 0, 2] },
+                  { text: `Тел.: ${ipPhone}`, margin: [0, 0, 0, 12] },
+                  { text: `Подпись: ____________ / ${ipSign} /` }
+                ]
+              },
+              {
+                margin: [5, 5, 5, 5],
+                fontSize: 8.6,
+                stack: [
+                  { text: "ЗАКАЗЧИК", style: "reqHead" },
+                  { text: custFio, bold: true, margin: [0, 0, 0, 2] },
+                  { text: `Дата рождения: ${custBirth}`, margin: [0, 0, 0, 2] },
+                  { text: `Паспорт: ${passNum}`, margin: [0, 0, 0, 2] },
+                  { text: `Выдан: ${passIssued}`, margin: [0, 0, 0, 2] },
+                  { text: `Дата выдачи: ${passDate}, код подр.: ${passCode}`, margin: [0, 0, 0, 2] },
+                  { text: `Адрес рег.: ${custReg}`, margin: [0, 0, 0, 2] },
+                  { text: `Тел.: ${custPhone}`, margin: [0, 0, 0, 12] },
+                  { text: `Подпись: ____________ / ${custShort} /` }
+                ]
+              }
+            ]]
+          }
+        }
+      ]
+    }
+  ];
+
+  const actContent = [
+    { text: "АКТ ВЫПОЛНЕННЫХ РАБОТ", style: "docTitle", pageBreak: mode === "all" ? "before" : undefined },
+    { text: `и поэтапной приёмки к Договору № ${docNum} от ${docDate}`, fontSize: 10, alignment: "center", margin: [0, 0, 0, 8] },
+
+    p(`Исполнитель — индивидуальный предприниматель ${ipShort}, с одной стороны, и Заказчик — ${custFio}, с другой стороны, составили настоящий Акт о поэтапном исполнении обязательств по Договору:`),
+
+    {
+      unbreakable: true,
+      margin: [0, 4, 0, 6],
+      table: {
+        widths: ["*"],
+        body: [[{
+          margin: [6, 5, 6, 5],
+          fillColor: "#f8fafc",
+          stack: [
+            { text: "РАЗДЕЛ I. ЗАКЛЮЧЕНИЕ ДОГОВОРА И АВАНСОВЫЙ ПЛАТЁЖ (СПРАВОЧНО)", bold: true, fontSize: 9.2, margin: [0, 0, 0, 3] },
+            { text: `1.1. Дата заключения Договора: ${docDate} Общая стоимость заказа: ${totalStr} руб.`, fontSize: 9, margin: [0, 0, 0, 2] },
+            { text: `1.2. Заказчиком внесён авансовый платёж (70%) в размере ${advStr} руб. Перечень изделий к изготовлению: ${itemsInline}.`, fontSize: 9 }
+          ]
+        }]]
+      }
+    },
+
+    {
+      unbreakable: true,
+      margin: [0, 0, 0, 6],
+      table: {
+        widths: ["*"],
+        body: [[{
+          margin: [6, 5, 6, 6],
+          stack: [
+            {
+              columns: [
+                { text: "РАЗДЕЛ II. ДОСТАВКА МЕБЕЛИ НА АДРЕС И ОКОНЧАТЕЛЬНЫЙ РАСЧЁТ (30%)", bold: true, fontSize: 9.2, width: "*" },
+                { text: "« ___ » ____________ 202_ г.", bold: true, fontSize: 9.2, width: "auto" }
+              ],
+              margin: [0, 0, 0, 4]
+            },
+            { text: `2.1. Исполнитель доставил по адресу: ${installAddr}, а Заказчик принял комплект деталей и фурнитуры согласно Приложению № 1 (без повреждений упаковки и видимых дефектов).`, fontSize: 9, alignment: "justify", margin: [0, 0, 0, 3] },
+            { text: `2.2. Окончательный расчёт в размере 30% (${restStr} руб.) оплачен Заказчиком на момент доставки в полном объёме.`, fontSize: 9, alignment: "justify", margin: [0, 0, 0, 10] },
+            {
+              columns: [
+                { text: `Доставил (Исполнитель): _________ / ${ipSign} /`, fontSize: 9, width: "50%" },
+                { text: `Принял и оплатил (Заказчик): _________ / ${custShort} /`, fontSize: 9, width: "50%", alignment: "right" }
+              ]
+            }
+          ]
+        }]]
+      }
+    },
+
+    {
+      unbreakable: true,
+      margin: [0, 0, 0, 4],
+      table: {
+        widths: ["*"],
+        body: [[{
+          margin: [6, 5, 6, 6],
+          stack: [
+            {
+              columns: [
+                { text: "РАЗДЕЛ III. ЗАВЕРШЕНИЕ УСТАНОВКИ И ОКОНЧАТЕЛЬНАЯ ПРИЁМКА РАБОТ", bold: true, fontSize: 9.2, width: "*" },
+                { text: "« ___ » ____________ 202_ г.", bold: true, fontSize: 9.2, width: "auto" }
+              ],
+              margin: [0, 0, 0, 4]
+            },
+            { text: "3.1. Исполнитель завершил сборку и установку Мебели, а Заказчик принял выполненные работы в полном объёме:", fontSize: 9, margin: [0, 0, 0, 2] },
+            ...actItemsList,
+            { text: "3.2. При отсутствии замечаний в разделе ниже Заказчик претензий к качеству, комплектности и монтажу не имеет. Гарантийный срок 12 месяцев исчисляется с даты подписания настоящего Раздела III.", fontSize: 9, alignment: "justify", margin: [0, 3, 0, 5] },
+            { text: "Замечания Заказчика (при наличии):", bold: true, fontSize: 9, margin: [0, 0, 0, 4] },
+            { text: "1. _____________________________________________________________________________________", fontSize: 9, margin: [0, 0, 0, 4] },
+            { text: "2. _____________________________________________________________________________________", fontSize: 9, margin: [0, 0, 0, 6] },
+            {
+              margin: [0, 0, 0, 8],
+              columns: [
+                { text: "Оценка работы специалистов по монтажу:", bold: true, fontSize: 9, width: "auto", margin: [0, 1, 10, 0] },
+                { width: 12, canvas: [{ type: "rect", x: 0, y: 1, w: 9, h: 9, lineWidth: 1 }] },
+                { text: "УДОВЛЕТВОРИТЕЛЬНО", bold: true, fontSize: 9, width: "auto", margin: [3, 1, 14, 0] },
+                { width: 12, canvas: [{ type: "rect", x: 0, y: 1, w: 9, h: 9, lineWidth: 1 }] },
+                { text: "НЕУДОВЛЕТВОРИТЕЛЬНО", bold: true, fontSize: 9, width: "auto", margin: [3, 1, 0, 0] }
+              ]
+            },
+            { text: "Акт составлен в двух экземплярах, по одному для каждой из сторон.", fontSize: 8.8, margin: [0, 0, 0, 12] },
+            {
+              columns: [
+                { text: `Сдал (Исполнитель): _________ / ${ipSign} /`, fontSize: 9, width: "50%" },
+                { text: `Принял (Заказчик): _________ / ${custShort} /`, fontSize: 9, width: "50%", alignment: "right" }
+              ]
+            }
+          ]
+        }]]
+      }
+    }
+  ];
+
+  const app1Title = withVisuals
+    ? `Спецификация и визуализация к Договору № ${docNum} от ${docDate}`
+    : `Спецификация изделий и работ к Договору № ${docNum} от ${docDate}`;
+
+  const app1Content = [
+    { text: "ПРИЛОЖЕНИЕ № 1", style: "docTitle", pageBreak: mode === "all" ? "before" : undefined },
+    { text: app1Title, fontSize: 10, alignment: "center", margin: [0, 0, 0, 8] },
+    p(`Заказчик: ${custFio}. Адрес установки: ${installAddr}.`),
+    ...buildSpecBlocks(withVisuals),
+    visualDisclaimerBlock,
+    {
+      unbreakable: true,
+      margin: [0, 4, 0, 0],
+      stack: [
+        {
+          text: [
+            "ИТОГО ПО ДОГОВОРУ: ",
+            { text: `${totalStr} рублей.`, bold: true },
+            ` Оплата: 70% (${advStr} руб.) — аванс при подписании Договора; 30% (${restStr} руб.) — на момент доставки Мебели до Заказчика.`
+          ],
+          fontSize: 9.5,
+          margin: [0, 0, 0, 14]
+        },
+        {
+          columns: [
+            { text: `Исполнитель: _________ / ${ipSign} /`, fontSize: 9.5, width: "50%" },
+            { text: `Заказчик: _________ / ${custShort} /`, fontSize: 9.5, width: "50%", alignment: "right" }
+          ]
+        }
+      ]
+    }
+  ];
+
+  let finalContent = [];
+  if (mode === "offer") finalContent = offerContent;
+  else if (mode === "contract") finalContent = contractContent;
+  else if (mode === "act") finalContent = actContent;
+  else if (mode === "app1") finalContent = app1Content;
+  else finalContent = [...contractContent, ...actContent, ...app1Content];
+
+  return {
+    pageSize: "A4",
+    pageMargins: [34, 28, 28, 34],
+    footer: function(currentPage, pageCount) {
+      return {
+        text: `Стр. ${currentPage} из ${pageCount}`,
+        alignment: "right",
+        fontSize: 8.5,
+        color: "#64748b",
+        margin: [0, 6, 28, 0]
+      };
+    },
+    defaultStyle: {
+      font: "Roboto",
+      fontSize: 9.5,
+      lineHeight: 1.2,
+      color: "#000000"
+    },
+    styles: {
+      docTitle: { fontSize: 12, bold: true, alignment: "center", margin: [0, 0, 0, 2] },
+      docSub: { fontSize: 10.5, bold: true, alignment: "center", margin: [0, 0, 0, 8] },
+      secH: { fontSize: 10, bold: true, alignment: "center", margin: [0, 6, 0, 3], pageBreakAfter: "avoid" },
+      bodyP: { alignment: "justify", margin: [0, 0, 0, 3.2], leadingIndent: 18 },
+      bulletP: { alignment: "justify", margin: [18, 0, 0, 2.2] },
+      reqHead: { fontSize: 9.5, bold: true, alignment: "center", margin: [0, 0, 0, 4] }
+    },
+    content: finalContent
+  };
+}
+
+function downloadPDF() {
+  if (typeof pdfMake === "undefined") {
+    alert("Модуль генерации PDF ещё загружается или нет подключения к интернету. Обновите страницу.");
+    return;
+  }
+  if (currentDocMode !== "offer") saveCurrentContractToArchive();
+
+  const btn = document.getElementById("btnDownloadPdf");
+  const oldLabel = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = "Создаём PDF...";
+  try {
+    pdfMake.createPdf(buildPdfDefinition(currentDocMode)).download(getFileName(currentDocMode));
+  } catch (err) {
+    alert("Ошибка создания PDF: " + err.message);
+  } finally {
+    setTimeout(() => { btn.disabled = false; btn.textContent = oldLabel; }, 600);
+  }
+}
+
+function sharePDF() {
+  if (typeof pdfMake === "undefined") {
+    alert("Модуль генерации PDF ещё загружается или нет подключения к интернету. Обновите страницу.");
+    return;
+  }
+  if (currentDocMode !== "offer") saveCurrentContractToArchive();
+
+  const btn = document.getElementById("btnSharePdf");
+  const oldLabel = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = "Готовим файл...";
+  try {
+    const docDef = buildPdfDefinition(currentDocMode);
+    const filename = getFileName(currentDocMode);
+    pdfMake.createPdf(docDef).getBlob(async (blob) => {
+      try {
+        const file = new File([blob], filename, { type: "application/pdf" });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ title: filename, files: [file] });
+        } else {
+          pdfMake.createPdf(docDef).download(filename);
+          alert("PDF-файл сохранён в загрузки телефона — теперь его можно отправить в чат.");
+        }
+      } catch (e) {
+        if (e.name !== "AbortError") alert("Ошибка отправки: " + e.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = oldLabel;
+      }
+    });
+  } catch (err) {
+    alert("Ошибка создания PDF: " + err.message);
+    btn.disabled = false;
+    btn.textContent = oldLabel;
+  }
+}
+
+function initPwaSupport() {
+  try {
+    if (window.location.protocol.startsWith("http")) {
+      const iconUrl = new URL("icon.png", window.location.href).href;
+      const startUrl = window.location.href;
+      const manifest = {
+        name: "Инновации Мебели — КП, Договор и Акт",
+        short_name: "Инновации Мебели",
+        start_url: startUrl,
+        display: "standalone",
+        background_color: "#f1f5f9",
+        theme_color: "#1a56db",
+        icons: [
+          { src: iconUrl, sizes: "512x512", type: "image/png", purpose: "any maskable" }
+        ]
+      };
+      const mBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+      const mLink = document.createElement("link");
+      mLink.rel = "manifest";
+      mLink.href = URL.createObjectURL(mBlob);
+      document.head.appendChild(mLink);
+
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+      }
+    }
+  } catch (e) {}
+}
+
+loadIp();
+renderArchiveList();
+if (!loadDraft()) {
+  document.getElementById("docNum").value = getNextContractNumber();
+  renderPositions();
+  renderServices();
+  recalc();
+  setDocMode("all");
+}
+initPwaSupport();
+</script>
+</body>
+</html>
